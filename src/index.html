@@ -121,6 +121,52 @@
   .mdview h1{font-size:21px;margin:.2em 0 .4em}.mdview h2{font-size:17px}.mdview h3{font-size:15px}
   .mdview code{background:#0d0e11;border:1px solid var(--line);padding:1px 7px;border-radius:6px;direction:ltr;font-family:var(--mono);font-size:12.5px}
   .empty{border:1px dashed var(--line2);border-radius:var(--r);padding:38px;text-align:center;color:var(--faint)}
+
+  /* ---------- Jupyter-like notebook ---------- */
+  .kernel{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
+  .kernel .kdot{width:8px;height:8px;border-radius:99px;background:var(--ok)}
+  .kernel.busy .kdot{background:var(--amber);animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .cell{display:flex;direction:ltr}
+  .cell-body{direction:rtl}
+  .cell.selected{border-color:var(--accent-dim);box-shadow:0 0 0 1px var(--accent-dim)}
+  .cell.command{border-color:var(--amber)}
+  .prompt{flex:none;width:64px;padding:12px 6px 0 0;text-align:right;font-family:var(--mono);font-size:11.5px;
+       color:var(--accent);direction:ltr;user-select:none}
+  .prompt.out-p{color:var(--amber)}
+  .cell-body{flex:1;min-width:0}
+  .cell-head{opacity:0;transition:opacity .15s}
+  .cell:hover .cell-head,.cell:focus-within .cell-head,.cell.selected .cell-head{opacity:1}
+  .code-wrap{position:relative;display:flex;background:#0d0e11}
+  .linenos{flex:none;padding:14px 8px 14px 12px;text-align:right;font-family:var(--mono);font-size:13.5px;line-height:1.7;
+       color:#454650;direction:ltr;user-select:none;overflow:hidden;white-space:pre}
+  .code-stack{position:relative;flex:1;min-width:0}
+  .code-stack pre{position:absolute;inset:0;margin:0;padding:14px 16px;font-family:var(--mono);font-size:13.5px;
+       line-height:1.7;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;pointer-events:none;color:#dfe3da;overflow:hidden}
+  .code-stack textarea{position:relative;background:transparent;color:transparent;caret-color:var(--text);white-space:pre-wrap;word-break:break-word}
+  .tok-k{color:#93a7c9}.tok-s{color:#a8bf97}.tok-c{color:#5f6069;font-style:italic}
+  .tok-n{color:#c2a15c}.tok-d{color:#b39dc4}.tok-f{color:#9fc3c9}
+  .out-wrap{display:flex;direction:ltr;border-top:1px solid var(--line);background:#0b0c0f}
+  .out-wrap .out{flex:1;border-top:0;background:transparent}
+  .shortcuts{color:var(--faint);font-size:12px;margin-top:4px}
+  .shortcuts kbd{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line2);border-bottom-width:2px;
+       border-radius:5px;padding:0 6px;font-size:11px;direction:ltr;display:inline-block}
+  .overlay{position:fixed;inset:0;background:rgba(8,8,10,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:24px}
+  .modal{background:var(--panel);border:1px solid var(--line2);border-radius:16px;max-width:640px;width:100%;
+       max-height:86vh;overflow-y:auto;padding:26px 30px}
+  .modal h2{margin:0 0 6px;font-size:19px}
+  .modal h3{margin:20px 0 6px;font-size:15px;color:var(--accent)}
+  .modal p,.modal li{color:var(--muted);font-size:14px}
+  .modal table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .modal td{padding:6px 8px;border-top:1px solid var(--line);color:var(--muted)}
+  .modal td:first-child{white-space:nowrap;width:150px}
+  .modal kbd{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line2);border-bottom-width:2px;
+       border-radius:5px;padding:0 7px;font-size:11.5px;direction:ltr;display:inline-block;color:var(--text)}
+  .update-banner{background:var(--accent-bg);border:1px solid var(--accent-dim);border-radius:var(--r);
+       padding:13px 14px;margin-top:14px;font-size:13.5px}
+  .update-banner b{color:#c9d8ea}
+  .update-banner .bar{margin:10px 0}
+  .update-banner button{width:100%}
   .hidden{display:none}
   @media (max-width:820px){aside{width:200px;padding:16px 12px}main{padding:22px 18px}}
 </style>
@@ -133,6 +179,12 @@
     <button id="tab-nb"><span class="dot"></span>نوت‌بوک</button>
   </nav>
   <div class="side-progress" id="side-progress"></div>
+  <div class="update-banner hidden" id="update-banner">
+    <div id="update-text"></div>
+    <div class="bar hidden" id="update-bar-wrap"><i id="update-bar" style="width:0%"></i></div>
+    <button id="btn-download-update" class="primary hidden">دانلود آپدیت</button>
+    <button id="btn-install-update" class="primary hidden">نصب و راه‌اندازی مجدد</button>
+  </div>
   <div class="side-foot">
     <input id="commit-msg" placeholder="پیام کامیت (اختیاری)">
     <button id="btn-push" class="primary">⬆ پوش کردن</button>
@@ -156,9 +208,40 @@
       <button id="add-md">+ سلول نوت</button>
       <button id="run-all">▶ اجرای همه</button>
       <button id="restart">ری‌استارت کرنل</button>
+      <button id="nb-rename">تغییر نام</button>
+      <button id="toggle-linenos">شماره خط</button>
+      <button id="btn-help">آموزش نوت‌بوک</button>
+      <span class="kernel" id="kernel-status"><span class="kdot"></span><span id="kernel-text">کرنل آماده</span></span>
     </div>
     <div id="cells"></div>
+    <p class="shortcuts"><kbd>Shift+Enter</kbd> اجرا و سلول بعدی · <kbd>Ctrl+Enter</kbd> اجرا · <kbd>Esc</kbd> حالت فرمان · در حالت فرمان: <kbd>A</kbd> سلول بالا، <kbd>B</kbd> سلول پایین، <kbd>M</kbd> نوت، <kbd>Y</kbd> کد، <kbd>D</kbd><kbd>D</kbd> حذف، <kbd>Enter</kbd> ویرایش</p>
   </section>
+
+  <div class="overlay hidden" id="help-overlay">
+    <div class="modal">
+      <h2>آموزش نوت‌بوک</h2>
+      <p>نوت‌بوک از سلول ساخته شده: سلول <b>کد</b> پایتون اجرا می‌کنه و سلول <b>نوت</b> برای یادداشت با مارک‌داونه. فایل‌ها با فرمت استاندارد <span dir="ltr">.ipynb</span> ذخیره می‌شن و در Jupyter واقعی هم باز می‌شن. نوت‌بوک آماده‌ی «شروع کار با نوت‌بوک» رو از لیست باز کن و قدم‌به‌قدم اجراش کن.</p>
+      <h3>اجرا و کرنل</h3>
+      <p>کد روی پایتون سیستم خودت اجرا می‌شه و حالت بین سلول‌ها حفظ می‌شه؛ متغیری که در سلول اول بسازی در سلول‌های بعدی هست. شماره‌ی <span dir="ltr">In [n]</span> ترتیب اجرا و <span dir="ltr">Out [n]</span> خروجی همون اجراست. نقطه‌ی سبز یعنی کرنل آماده‌ست؛ «ری‌استارت کرنل» همه‌ی حالت رو پاک می‌کنه.</p>
+      <h3>سلول‌ها</h3>
+      <p>با حرکت موس روی سلول، نوار ابزار میاد: اجرا، تبدیل کد/نوت، سلول بالا/پایین، جابه‌جایی و حذف. روی سلول نوت دابل‌کلیک کن تا ویرایش بشه؛ با <kbd>Shift+Enter</kbd> نمایش داده می‌شه.</p>
+      <h3>ذخیره و پوش</h3>
+      <p>نام رو بنویس و «ذخیره» رو بزن — ذخیره با نام جدید یعنی فایل جدید. «تغییر نام» فایل انتخاب‌شده رو rename می‌کنه. آخر کار از سایدبار «پوش کردن» رو بزن تا نوت‌بوک‌ها و پیشرفتت برن گیت‌هاب.</p>
+      <h3>میانبرها</h3>
+      <table>
+        <tr><td><kbd>Shift+Enter</kbd></td><td>اجرا و رفتن به سلول بعدی (اگه آخری باشه، سلول جدید می‌سازه)</td></tr>
+        <tr><td><kbd>Ctrl+Enter</kbd></td><td>اجرا بدون جابه‌جایی</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>تورفتگی چهار فاصله‌ای در کد</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>حالت فرمان (قاب سلول کهربایی می‌شه)</td></tr>
+        <tr><td><kbd>A</kbd> / <kbd>B</kbd></td><td>در حالت فرمان: سلول کد بالا / پایین</td></tr>
+        <tr><td><kbd>M</kbd> / <kbd>Y</kbd></td><td>در حالت فرمان: تبدیل به نوت / کد</td></tr>
+        <tr><td><kbd>D</kbd> <kbd>D</kbd></td><td>در حالت فرمان: حذف سلول</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>در حالت فرمان: انتخاب سلول قبلی/بعدی</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>در حالت فرمان: برگشت به ویرایش</td></tr>
+      </table>
+      <p style="margin-top:18px"><button id="help-close" class="primary">فهمیدم</button></p>
+    </div>
+  </div>
 </div></main>
 <script>
 const $ = s => document.querySelector(s);
@@ -221,48 +304,142 @@ function mdRender(t) {
     return `<div>${line.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>') || '&nbsp;'}</div>`;
   }).join('');
 }
+let selected = 0, commandMode = false, showLinenos = false, lastD = 0;
+function setKernel(busy, text) {
+  $('#kernel-status').classList.toggle('busy', busy);
+  $('#kernel-text').textContent = text;
+}
+function highlight(code) {
+  const re = /(#[^\n]*)|("""[\s\S]*?"""|\x27\x27\x27[\s\S]*?\x27\x27\x27|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(@[\w.]+)|\b(\d[\d_]*(?:\.\d+)?)\b|\b(def|class|return|if|elif|else|for|while|import|from|as|with|try|except|finally|raise|lambda|yield|pass|break|continue|and|or|not|in|is|None|True|False|async|await|global|nonlocal|del|assert|print)\b|([A-Za-z_]\w*)(?=\s*\()/g;
+  return esc(code).replace(re, (m, com, str, dec, num, kw, fn) =>
+    com ? `<span class="tok-c">${m}</span>` : str ? `<span class="tok-s">${m}</span>` :
+    dec ? `<span class="tok-d">${m}</span>` : num ? `<span class="tok-n">${m}</span>` :
+    kw ? `<span class="tok-k">${m}</span>` : `<span class="tok-f">${m}</span>`) + '\n';
+}
+function addCell(at, type) {
+  cells.splice(at, 0, type === 'code'
+    ? {cell_type:'code',source:'',execution_count:null,output:null}
+    : {cell_type:'markdown',source:'',editing:true});
+  selected = at; commandMode = false; renderCells(); focusCell(at);
+}
+function focusCell(i) {
+  const ta = document.querySelectorAll('#cells .cell')[i]?.querySelector('textarea');
+  if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+}
 function renderCells() {
   const box = $('#cells'); box.innerHTML = cells.length ? '' : '<div class="empty">نوت‌بوک خالیه. یه سلول کد یا نوت اضافه کن.</div>';
   cells.forEach((c, i) => {
-    const div = document.createElement('div'); div.className = 'cell';
+    const div = document.createElement('div');
+    div.className = 'cell' + (i === selected ? ' selected' : '') + (i === selected && commandMode ? ' command' : '');
     const isCode = c.cell_type === 'code';
-    div.innerHTML = `<div class="cell-head"><span class="kind">${isCode ? 'کد' + (c.execution_count ? ' ['+c.execution_count+']' : '') : 'نوت'}</span><span class="sp"></span>
-      ${isCode ? '<button data-a="run">▶ اجرا</button>' : '<button data-a="toggle">ویرایش/نمایش</button>'}
-      <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">حذف</button></div>`;
-    if (isCode || c.editing) {
+    const prompt = isCode ? `In [${c.execution_count || ' '}]:` : '';
+    div.innerHTML = `<div class="prompt">${prompt}</div><div class="cell-body">
+      <div class="cell-head"><span class="kind">${isCode ? 'کد' : 'نوت'}</span><span class="sp"></span>
+      ${isCode ? '<button data-a="run" title="Shift+Enter">▶ اجرا</button>' : '<button data-a="toggle">ویرایش/نمایش</button>'}
+      <button data-a="type">${isCode ? 'به نوت' : 'به کد'}</button>
+      <button data-a="addup">+ بالا</button><button data-a="adddown">+ پایین</button>
+      <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">حذف</button></div></div>`;
+    const body = div.querySelector('.cell-body');
+    div.onclick = () => { if (selected !== i) { selected = i; commandMode = false; renderCells(); } };
+    if (isCode) {
+      const wrap = document.createElement('div'); wrap.className = 'code-wrap';
+      const stack = document.createElement('div'); stack.className = 'code-stack';
+      const pre = document.createElement('pre'); pre.innerHTML = highlight(c.source);
       const ta = document.createElement('textarea');
-      if (!isCode) ta.className = 'md';
-      ta.value = c.source; ta.spellcheck = false;
+      ta.value = c.source; ta.spellcheck = false; ta.placeholder = '# کد پایتون…';
+      ta.rows = Math.max(2, c.source.split('\n').length);
+      let ln = null;
+      if (showLinenos) {
+        ln = document.createElement('div'); ln.className = 'linenos';
+        ln.textContent = c.source.split('\n').map((_,n)=>n+1).join('\n');
+        wrap.appendChild(ln);
+      }
+      ta.oninput = () => {
+        c.source = ta.value; pre.innerHTML = highlight(c.source);
+        ta.rows = Math.max(2, c.source.split('\n').length);
+        if (ln) ln.textContent = c.source.split('\n').map((_,n)=>n+1).join('\n');
+      };
+      ta.onscroll = () => { pre.scrollTop = ta.scrollTop; if (ln) ln.scrollTop = ta.scrollTop; };
+      ta.onkeydown = e => cellKeys(e, i);
+      stack.append(pre, ta); wrap.appendChild(stack); body.appendChild(wrap);
+      if (c.output) {
+        const ow = document.createElement('div'); ow.className = 'out-wrap';
+        ow.innerHTML = `<div class="prompt out-p">Out[${c.execution_count || ' '}]:</div>`;
+        const o = document.createElement('div'); o.className = 'out';
+        o.innerHTML = esc(c.output.stdout || '') + (c.output.stderr ? `<span class="err">${esc(c.output.stderr)}</span>` : '');
+        ow.appendChild(o); body.appendChild(ow);
+      }
+    } else if (c.editing) {
+      const ta = document.createElement('textarea'); ta.className = 'md';
+      ta.value = c.source; ta.spellcheck = false; ta.placeholder = 'یادداشتت رو بنویس… (مارک‌داون)';
+      ta.rows = Math.max(2, c.source.split('\n').length);
       ta.oninput = () => c.source = ta.value;
-      ta.onkeydown = e => { if (e.key === 'Enter' && e.shiftKey && isCode) { e.preventDefault(); runCell(i); } };
-      div.appendChild(ta);
+      ta.onkeydown = e => cellKeys(e, i);
+      body.appendChild(ta);
     } else {
       const v = document.createElement('div'); v.className = 'mdview';
-      v.innerHTML = mdRender(c.source || '*(نوت خالی)*');
-      v.ondblclick = () => { c.editing = true; renderCells(); };
-      div.appendChild(v);
+      v.innerHTML = mdRender(c.source || '*(نوت خالی — دابل‌کلیک برای ویرایش)*');
+      v.ondblclick = () => { c.editing = true; selected = i; renderCells(); focusCell(i); };
+      body.appendChild(v);
     }
-    if (isCode && c.output) {
-      const o = document.createElement('div'); o.className = 'out';
-      o.innerHTML = esc(c.output.stdout || '') + (c.output.stderr ? `<span class="err">${esc(c.output.stderr)}</span>` : '');
-      div.appendChild(o);
-    }
-    div.querySelectorAll('button').forEach(b => b.onclick = () => {
-      const a = b.dataset.a;
+    div.querySelectorAll('button').forEach(b => b.onclick = ev => {
+      ev.stopPropagation();
+      const a = b.dataset.a; selected = i;
       if (a === 'run') runCell(i);
-      if (a === 'toggle') { c.editing = !c.editing; renderCells(); }
-      if (a === 'del') { cells.splice(i,1); renderCells(); }
-      if (a === 'up' && i > 0) { [cells[i-1],cells[i]] = [cells[i],cells[i-1]]; renderCells(); }
-      if (a === 'down' && i < cells.length-1) { [cells[i+1],cells[i]] = [cells[i],cells[i+1]]; renderCells(); }
+      if (a === 'toggle') { c.editing = !c.editing; renderCells(); if (c.editing) focusCell(i); }
+      if (a === 'type') { c.cell_type = isCode ? 'markdown' : 'code'; c.editing = isCode; renderCells(); focusCell(i); }
+      if (a === 'addup') addCell(i, 'code');
+      if (a === 'adddown') addCell(i + 1, 'code');
+      if (a === 'del') { cells.splice(i,1); selected = Math.max(0, Math.min(selected, cells.length-1)); renderCells(); }
+      if (a === 'up' && i > 0) { [cells[i-1],cells[i]] = [cells[i],cells[i-1]]; selected = i-1; renderCells(); }
+      if (a === 'down' && i < cells.length-1) { [cells[i+1],cells[i]] = [cells[i],cells[i+1]]; selected = i+1; renderCells(); }
     });
     box.appendChild(div);
   });
 }
-async function runCell(i) {
-  const c = cells[i]; status('در حال اجرا…');
+function cellKeys(e, i) {
+  const c = cells[i];
+  if (e.key === 'Enter' && e.shiftKey) {
+    e.preventDefault();
+    if (c.cell_type === 'code') runCell(i, true);
+    else { c.editing = false; if (i === cells.length-1) addCell(i+1,'code'); else { selected=i+1; renderCells(); focusCell(i+1); } }
+  } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault(); if (c.cell_type === 'code') runCell(i);
+  } else if (e.key === 'Escape') {
+    e.preventDefault(); selected = i; commandMode = true; renderCells();
+    document.querySelectorAll('#cells .cell')[i]?.scrollIntoView({block:'nearest'});
+  } else if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target;
+    ta.setRangeText('    ', ta.selectionStart, ta.selectionEnd, 'end');
+    ta.dispatchEvent(new Event('input'));
+  }
+}
+document.addEventListener('keydown', e => {
+  if (!commandMode || $('#view-nb').classList.contains('hidden')) return;
+  const k = e.key.toLowerCase();
+  if (k === 'a') { e.preventDefault(); addCell(selected, 'code'); }
+  else if (k === 'b') { e.preventDefault(); addCell(selected + 1, 'code'); }
+  else if (k === 'm') { cells[selected].cell_type = 'markdown'; cells[selected].editing = false; renderCells(); }
+  else if (k === 'y') { cells[selected].cell_type = 'code'; renderCells(); }
+  else if (k === 'd') {
+    const now = Date.now();
+    if (now - lastD < 600) { cells.splice(selected,1); selected = Math.max(0, Math.min(selected, cells.length-1)); lastD = 0; renderCells(); }
+    else lastD = now;
+  }
+  else if (k === 'enter') { e.preventDefault(); commandMode = false; if (cells[selected].cell_type==='markdown') cells[selected].editing = true; renderCells(); focusCell(selected); }
+  else if (k === 'arrowdown') { e.preventDefault(); selected = Math.min(cells.length-1, selected+1); renderCells(); }
+  else if (k === 'arrowup') { e.preventDefault(); selected = Math.max(0, selected-1); renderCells(); }
+});
+async function runCell(i, advance) {
+  const c = cells[i]; setKernel(true, 'در حال اجرا…'); status('');
   const r = await api.runCode(c.source);
-  c.execution_count = r.count; c.output = r; status('');
-  renderCells();
+  c.execution_count = r.count; c.output = r;
+  setKernel(false, 'کرنل آماده');
+  if (advance) {
+    if (i === cells.length - 1) cells.push({cell_type:'code',source:'',execution_count:null,output:null});
+    selected = i + 1; commandMode = false; renderCells(); focusCell(selected);
+  } else renderCells();
 }
 function toIpynb() {
   return { cells: cells.map(c => ({
@@ -287,7 +464,17 @@ async function refreshList() {
 $('#add-code').onclick = () => { cells.push({cell_type:'code',source:'',execution_count:null,output:null}); renderCells(); };
 $('#add-md').onclick = () => { cells.push({cell_type:'markdown',source:'',editing:true}); renderCells(); };
 $('#run-all').onclick = async () => { for (let i=0;i<cells.length;i++) if (cells[i].cell_type==='code') await runCell(i); };
-$('#restart').onclick = async () => { await api.restartKernel(); status('کرنل ری‌استارت شد.'); };
+$('#restart').onclick = async () => { setKernel(true,'ری‌استارت…'); await api.restartKernel(); setKernel(false,'کرنل آماده'); status('کرنل ری‌استارت شد. حالت قبلی پاک شد.'); };
+$('#btn-help').onclick = () => $('#help-overlay').classList.remove('hidden');
+$('#help-close').onclick = () => $('#help-overlay').classList.add('hidden');
+$('#help-overlay').onclick = e => { if (e.target.id === 'help-overlay') e.target.classList.add('hidden'); };
+$('#toggle-linenos').onclick = () => { showLinenos = !showLinenos; renderCells(); };
+$('#nb-rename').onclick = async () => {
+  const old = $('#nb-list').value, name = $('#nb-name').value.trim();
+  if (!old || !name) { status('اول یه نوت‌بوک انتخاب کن و نام جدید رو بنویس.'); return; }
+  const f = await api.renameNotebook(old, name);
+  status('نام عوض شد: notebooks/' + f); refreshList();
+};
 $('#nb-save').onclick = async () => {
   const f = await api.saveNotebook($('#nb-name').value, toIpynb());
   status('ذخیره شد: notebooks/' + f); refreshList();
@@ -308,9 +495,44 @@ $('#btn-push').onclick = async () => {
   const r = await api.gitPush($('#commit-msg').value);
   status((r.ok ? '✅ پوش شد.\n' : '❌ پوش نشد:\n') + r.out);
 };
-$('#btn-update').onclick = async () => status(await api.checkUpdate());
+function showUpdate(html) {
+  $('#update-banner').classList.remove('hidden');
+  $('#update-text').innerHTML = html;
+}
+$('#btn-update').onclick = async () => {
+  showUpdate('در حال بررسی آپدیت…');
+  const r = await api.checkUpdate();
+  if (r.type === 'dev') showUpdate(`حالت توسعه — نسخه‌ی فعلی ${r.version}. آپدیت خودکار در نسخه‌ی AppImage کار می‌کنه.`);
+  else if (r.type === 'error') showUpdate('خطای بررسی آپدیت: ' + r.message);
+  // available/none arrive via update-event
+};
+$('#btn-download-update').onclick = async () => {
+  $('#btn-download-update').classList.add('hidden');
+  $('#update-bar-wrap').classList.remove('hidden');
+  showUpdate('در حال دانلود آپدیت… <b id="update-pct">۰٪</b>');
+  try { await api.downloadUpdate(); } catch (e) { showUpdate('خطای دانلود: ' + e.message); }
+};
+$('#btn-install-update').onclick = () => api.installUpdate();
+api.onUpdateEvent(ev => {
+  if (ev.type === 'available') {
+    showUpdate(`نسخه‌ی جدید <b>${ev.version}</b> آماده‌ست.`);
+    $('#btn-download-update').classList.remove('hidden');
+    $('#btn-install-update').classList.add('hidden');
+  } else if (ev.type === 'none') {
+    showUpdate(`آخرین نسخه رو داری (${ev.version}).`);
+    setTimeout(() => $('#update-banner').classList.add('hidden'), 5000);
+  } else if (ev.type === 'progress') {
+    $('#update-bar').style.width = ev.percent + '%';
+    const pct = $('#update-pct'); if (pct) pct.textContent = ev.percent + '٪';
+  } else if (ev.type === 'downloaded') {
+    $('#update-bar-wrap').classList.add('hidden');
+    showUpdate(`آپدیت <b>${ev.version}</b> دانلود شد.`);
+    $('#btn-install-update').classList.remove('hidden');
+  } else if (ev.type === 'error') {
+    showUpdate('خطای آپدیت: ' + ev.message);
+  }
+});
 $('#btn-dir').onclick = async () => { const s = await api.setRepoDir(); status('پوشه‌ی ریپو: ' + s.repoDir); refreshList(); renderRoadmap(); };
-api.onUpdateStatus(s => status(s));
 
 cells = [{cell_type:'markdown',source:'# شروع\nاولین سلول کد رو اجرا کن (Shift+Enter).',editing:false},
          {cell_type:'code',source:'print("سلام AI")',execution_count:null,output:null}];

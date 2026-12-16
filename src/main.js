@@ -50,6 +50,31 @@ function git(args) {
   });
 }
 
+
+// ---------- starter notebook (seeded once) ----------
+function seedStarterNotebook() {
+  const dir = path.join(settings.repoDir, 'notebooks');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'شروع کار با نوت‌بوک.ipynb');
+  if (fs.existsSync(file)) return;
+  if (fs.readdirSync(dir).some(f => f.endsWith('.ipynb'))) return;
+  const md = (source) => ({ cell_type: 'markdown', metadata: {}, source });
+  const code = (source) => ({ cell_type: 'code', metadata: {}, execution_count: null, outputs: [], source });
+  const nb = { cells: [
+    md('# شروع کار با نوت‌بوک\n\nاین نوت‌بوک آموزشی خود اپه. هر سلول رو با **Shift+Enter** اجرا کن و برو بعدی.'),
+    md('## سلول کد\nکد پایتون روی سیستم خودت اجرا می‌شه. شماره‌ی `In [n]` ترتیب اجرا و `Out [n]` خروجی همون اجراست.'),
+    code('name = "یاس"\nprint("سلام", name)'),
+    md('## حالت کرنل\nمتغیرها بین سلول‌ها حفظ می‌شن؛ کرنل یه پروسه‌ی پایتون زنده‌ست. سلول بعدی `name` رو می‌شناسه:'),
+    code('print(name, "در حال یادگیری AI Engineering است")'),
+    md('## سلول نوت\nیادداشت با مارک‌داون: **پررنگ**، `کد` و تیتر با #. روی این سلول دابل‌کلیک کن تا ویرایشش رو ببینی؛ Shift+Enter نمایشش می‌ده.'),
+    code('def mean(xs):\n    return sum(xs) / len(xs)\n\nmean([40, 42, 44])'),
+    md('## میانبرها\n- **Shift+Enter** اجرا و سلول بعدی\n- **Ctrl+Enter** اجرا بدون جابه‌جایی\n- **Esc** حالت فرمان؛ بعدش **A** سلول بالا، **B** سلول پایین، **M** نوت، **Y** کد، **D D** حذف، **Enter** ویرایش'),
+    md('## ذخیره و پوش\nنام رو بالای صفحه بنویس و «ذخیره» رو بزن. آخر کار از سایدبار «پوش کردن» رو بزن تا نوت‌بوک‌ها برن گیت‌هاب. آپدیت اپ هم از داخل خودش میاد؛ لازم نیست بری گیت‌هاب.'),
+    code('print("تمام شد. حالا نوت‌بوک خودت رو بساز.")'),
+  ], metadata: { kernelspec: { display_name: 'Python 3', language: 'python', name: 'python3' }, language_info: { name: 'python' } }, nbformat: 4, nbformat_minor: 5 };
+  fs.writeFileSync(file, JSON.stringify(nb, null, 1));
+}
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1180, height: 820, backgroundColor: '#101114',
@@ -61,15 +86,22 @@ function createWindow() {
 app.whenReady().then(() => {
   settings = loadSettings();
   fs.mkdirSync(path.join(settings.repoDir, 'notebooks'), { recursive: true });
+  seedStarterNotebook();
   createWindow();
-  // auto-update (GitHub Releases) — only in packaged AppImage
+  // auto-update (GitHub Releases) — packaged AppImage only, fully in-app
   if (app.isPackaged) {
     try {
       const { autoUpdater } = require('electron-updater');
-      autoUpdater.on('update-available', (i) => win.webContents.send('update-status', `نسخه‌ی جدید ${i.version} پیدا شد، در حال دانلود…`));
-      autoUpdater.on('update-downloaded', () => win.webContents.send('update-status', 'آپدیت آماده‌ست؛ با بستن و باز کردن اپ نصب می‌شه.'));
-      autoUpdater.on('error', (e) => win.webContents.send('update-status', 'خطای آپدیت: ' + e.message));
-      autoUpdater.checkForUpdatesAndNotify().catch(() => {});
+      autoUpdater.autoDownload = false;
+      autoUpdater.autoInstallOnAppQuit = true;
+      const send = (type, data) => { if (win && !win.isDestroyed()) win.webContents.send('update-event', { type, ...data }); };
+      autoUpdater.on('checking-for-update', () => send('checking', {}));
+      autoUpdater.on('update-available', (i) => send('available', { version: i.version }));
+      autoUpdater.on('update-not-available', (i) => send('none', { version: i.version }));
+      autoUpdater.on('download-progress', (p) => send('progress', { percent: Math.round(p.percent) }));
+      autoUpdater.on('update-downloaded', (i) => send('downloaded', { version: i.version }));
+      autoUpdater.on('error', (e) => send('error', { message: e.message }));
+      win.webContents.once('did-finish-load', () => autoUpdater.checkForUpdates().catch(() => {}));
     } catch {}
   }
 });
@@ -98,9 +130,16 @@ ipcMain.handle('load-notebook', (_e, name) => {
   return JSON.parse(fs.readFileSync(path.join(settings.repoDir, 'notebooks', name), 'utf8'));
 });
 ipcMain.handle('save-notebook', (_e, name, nb) => {
-  const safe = name.replace(/[^\w\- ]/g, '').trim() || 'untitled';
+  const safe = name.replace(/[^\p{L}\p{N}\-_ ]/gu, '').trim() || 'untitled';
   const file = safe.endsWith('.ipynb') ? safe : safe + '.ipynb';
   fs.writeFileSync(path.join(settings.repoDir, 'notebooks', file), JSON.stringify(nb, null, 1));
+  return file;
+});
+ipcMain.handle('rename-notebook', (_e, oldName, newName) => {
+  const dir = path.join(settings.repoDir, 'notebooks');
+  const safe = newName.replace(/[^\p{L}\p{N}\-_ ]/gu, '').trim() || 'untitled';
+  const file = safe.endsWith('.ipynb') ? safe : safe + '.ipynb';
+  fs.renameSync(path.join(dir, path.basename(oldName)), path.join(dir, file));
   return file;
 });
 ipcMain.handle('run-code', (_e, code) => runCode(code));
@@ -115,12 +154,23 @@ ipcMain.handle('git-push', async (_e, message) => {
   return { ok: r.ok, out: log.filter(Boolean).join('\n') };
 });
 ipcMain.handle('check-update', async () => {
-  if (!app.isPackaged) return 'حالت توسعه: آپدیت خودکار فقط در نسخه‌ی AppImage کار می‌کنه.';
+  if (!app.isPackaged) return { type: 'dev', version: app.getVersion() };
   try {
     const { autoUpdater } = require('electron-updater');
     const res = await autoUpdater.checkForUpdates();
-    return res && res.updateInfo ? `آخرین نسخه روی گیت‌هاب: ${res.updateInfo.version} — نسخه‌ی تو: ${app.getVersion()}` : 'آپدیتی پیدا نشد.';
-  } catch (e) { return 'خطای بررسی آپدیت: ' + e.message; }
+    return { type: 'checked', version: res && res.updateInfo ? res.updateInfo.version : app.getVersion(), current: app.getVersion() };
+  } catch (e) { return { type: 'error', message: e.message }; }
+});
+ipcMain.handle('download-update', async () => {
+  if (!app.isPackaged) return false;
+  const { autoUpdater } = require('electron-updater');
+  await autoUpdater.downloadUpdate();
+  return true;
+});
+ipcMain.handle('install-update', () => {
+  const { autoUpdater } = require('electron-updater');
+  autoUpdater.quitAndInstall(false, true);
+  return true;
 });
 ipcMain.handle('open-external', (_e, url) => {
   if (typeof url === 'string' && url.startsWith('https://')) return shell.openExternal(url);

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Python AI Notebook</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#14161a;color:#e6e8ec}
+  header{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#1b1e24;border-bottom:1px solid #2a2e37;flex-wrap:wrap}
+  header b{font-size:17px} .sp{flex:1}
+  button{background:#262b34;color:#e6e8ec;border:1px solid #3a404d;border-radius:8px;padding:7px 13px;cursor:pointer;font-family:inherit}
+  button:hover{background:#303744} button.primary{background:#2e6b4f;border-color:#3a8563}
+  button.active{background:#3a4a63;border-color:#55709e}
+  input,select{background:#101216;color:#e6e8ec;border:1px solid #3a404d;border-radius:8px;padding:7px 10px;font-family:inherit}
+  main{padding:18px;max-width:980px;margin:auto}
+  .module{background:#1b1e24;border:1px solid #2a2e37;border-radius:14px;padding:16px;margin-bottom:16px}
+  .module h2{margin:0 0 4px;font-size:18px} .goal{color:#9aa3b2;margin:0 0 10px}
+  .bar{height:8px;background:#101216;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+  .bar i{display:block;height:100%;background:#4caf82;transition:width .3s}
+  .lesson{display:flex;gap:10px;padding:10px;border-top:1px solid #262b34;align-items:flex-start}
+  .lesson input{margin-top:4px;width:17px;height:17px}
+  .lesson .t{font-weight:600} .lesson.done .t{text-decoration:line-through;color:#8b93a3}
+  .why{color:#9aa3b2;font-size:13.5px} .ex{color:#c9b458;font-size:13.5px}
+  .min{color:#7d8595;font-size:12px;white-space:nowrap}
+  .project{background:#20261f;border:1px dashed #3a5a44;border-radius:10px;padding:10px 12px;margin-top:10px}
+  .cell{background:#1b1e24;border:1px solid #2a2e37;border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .cell-head{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#20242d;font-size:12.5px;color:#9aa3b2}
+  .cell-head .sp{flex:1} .cell-head button{padding:3px 9px;font-size:12px}
+  textarea{width:100%;min-height:74px;background:#101216;color:#e8f0e8;border:0;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;direction:ltr;text-align:left;resize:vertical}
+  textarea.md{font-family:inherit;direction:rtl;text-align:right;color:#e6e8ec}
+  .out{padding:10px 12px;background:#0d0f12;font-family:ui-monospace,monospace;font-size:13.5px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word}
+  .out .err{color:#ff8a8a} .mdview{padding:6px 14px;line-height:1.9}
+  .mdview code{background:#101216;padding:1px 6px;border-radius:5px;direction:ltr}
+  #status{color:#9fd8b8;font-size:13px;white-space:pre-wrap}
+  footer{text-align:center;color:#6b7280;padding:22px;font-size:13px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <b>🐍 پایتون برای AI</b>
+  <button id="tab-road" class="active">نقشه راه</button>
+  <button id="tab-nb">نوت‌بوک</button>
+  <span class="sp"></span>
+  <input id="commit-msg" placeholder="پیام کامیت (اختیاری)" size="20">
+  <button id="btn-push" class="primary">⬆ پوش کردن</button>
+  <button id="btn-update">بررسی آپدیت</button>
+  <button id="btn-dir">پوشه‌ی ریپو</button>
+</header>
+<main>
+  <div id="status"></div>
+  <section id="view-road"></section>
+  <section id="view-nb" class="hidden">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+      <select id="nb-list"></select>
+      <button id="nb-open">باز کن</button>
+      <input id="nb-name" placeholder="نام نوت‌بوک" value="تمرین-۱">
+      <button id="nb-save" class="primary">ذخیره</button>
+      <button id="nb-new">جدید</button>
+      <span class="sp" style="flex:1"></span>
+      <button id="add-code">+ سلول کد</button>
+      <button id="add-md">+ سلول نوت</button>
+      <button id="run-all">▶ اجرای همه</button>
+      <button id="restart">ری‌استارت کرنل</button>
+    </div>
+    <div id="cells"></div>
+  </section>
+</main>
+<footer>made by Ghost</footer>
+<script>
+const $ = s => document.querySelector(s);
+const status = t => { $('#status').textContent = t; };
+let progress = {};
+
+// ---------- Roadmap ----------
+async function renderRoadmap() {
+  const rm = await api.getRoadmap();
+  progress = await api.loadProgress();
+  const total = rm.modules.reduce((a,m)=>a+m.lessons.length,0);
+  const done = rm.modules.reduce((a,m)=>a+m.lessons.filter(l=>progress[l.id]).length,0);
+  let h = `<h1 style="margin:4px 0">${rm.title}</h1><p style="color:#9aa3b2">${rm.pace}</p>
+    <div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>
+    <p>${done} از ${total} درس — ${total?Math.round(done/total*100):0}٪</p>`;
+  for (const m of rm.modules) {
+    const md = m.lessons.filter(l=>progress[l.id]).length;
+    h += `<div class="module"><h2>${m.title}</h2><p class="goal">${m.goal}</p>
+      <div class="bar"><i style="width:${md/m.lessons.length*100}%"></i></div>`;
+    for (const l of m.lessons) {
+      h += `<div class="lesson ${progress[l.id]?'done':''}">
+        <input type="checkbox" data-lesson="${l.id}" ${progress[l.id]?'checked':''}>
+        <div style="flex:1"><div class="t">${l.title}</div>
+        <div class="why">${l.why}</div><div class="ex">تمرین: ${l.exercise}</div></div>
+        <span class="min">${l.minutes} دقیقه</span></div>`;
+    }
+    h += `<div class="project">🎯 ${m.project}</div></div>`;
+  }
+  $('#view-road').innerHTML = h;
+  document.querySelectorAll('[data-lesson]').forEach(cb => cb.onchange = async () => {
+    progress[cb.dataset.lesson] = cb.checked;
+    await api.saveProgress(progress);
+    renderRoadmap();
+  });
+}
+
+// ---------- Notebook ----------
+let cells = [];
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function mdRender(t) {
+  return esc(t).split('\n').map(line => {
+    if (line.startsWith('### ')) return `<h3>${line.slice(4)}</h3>`;
+    if (line.startsWith('## ')) return `<h2>${line.slice(3)}</h2>`;
+    if (line.startsWith('# ')) return `<h1>${line.slice(2)}</h1>`;
+    if (line.startsWith('- ')) return `<div>• ${line.slice(2)}</div>`;
+    return `<div>${line.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>') || '&nbsp;'}</div>`;
+  }).join('');
+}
+function renderCells() {
+  const box = $('#cells'); box.innerHTML = '';
+  cells.forEach((c, i) => {
+    const div = document.createElement('div'); div.className = 'cell';
+    const isCode = c.cell_type === 'code';
+    div.innerHTML = `<div class="cell-head"><span>${isCode ? 'کد' + (c.execution_count ? ' ['+c.execution_count+']' : '') : 'نوت'}</span><span class="sp"></span>
+      ${isCode ? '<button data-a="run">▶ اجرا</button>' : '<button data-a="toggle">ویرایش/نمایش</button>'}
+      <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">حذف</button></div>`;
+    if (isCode || c.editing) {
+      const ta = document.createElement('textarea');
+      if (!isCode) ta.className = 'md';
+      ta.value = c.source; ta.spellcheck = false;
+      ta.oninput = () => c.source = ta.value;
+      ta.onkeydown = e => { if (e.key === 'Enter' && e.shiftKey && isCode) { e.preventDefault(); runCell(i); } };
+      div.appendChild(ta);
+    } else {
+      const v = document.createElement('div'); v.className = 'mdview';
+      v.innerHTML = mdRender(c.source || '*(نوت خالی)*');
+      v.ondblclick = () => { c.editing = true; renderCells(); };
+      div.appendChild(v);
+    }
+    if (isCode && c.output) {
+      const o = document.createElement('div'); o.className = 'out';
+      o.innerHTML = esc(c.output.stdout || '') + (c.output.stderr ? `<span class="err">${esc(c.output.stderr)}</span>` : '');
+      div.appendChild(o);
+    }
+    div.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === 'run') runCell(i);
+      if (a === 'toggle') { c.editing = !c.editing; renderCells(); }
+      if (a === 'del') { cells.splice(i,1); renderCells(); }
+      if (a === 'up' && i > 0) { [cells[i-1],cells[i]] = [cells[i],cells[i-1]]; renderCells(); }
+      if (a === 'down' && i < cells.length-1) { [cells[i+1],cells[i]] = [cells[i],cells[i+1]]; renderCells(); }
+    });
+    box.appendChild(div);
+  });
+}
+async function runCell(i) {
+  const c = cells[i]; status('در حال اجرا…');
+  const r = await api.runCode(c.source);
+  c.execution_count = r.count; c.output = r; status('');
+  renderCells();
+}
+function toIpynb() {
+  return { cells: cells.map(c => ({
+      cell_type: c.cell_type, metadata: {},
+      source: c.source.split('\n').map((l,idx,arr)=> idx<arr.length-1 ? l+'\n' : l),
+      ...(c.cell_type==='code' ? { execution_count: c.execution_count||null,
+        outputs: c.output ? [{ output_type:'stream', name:'stdout', text:(c.output.stdout||'')+(c.output.stderr||'') }] : [] } : {})
+    })), metadata: { kernelspec: { display_name:'Python 3', language:'python', name:'python3' },
+      language_info: { name:'python' } }, nbformat: 4, nbformat_minor: 5 };
+}
+function fromIpynb(nb) {
+  cells = (nb.cells||[]).map(c => ({ cell_type: c.cell_type,
+    source: Array.isArray(c.source) ? c.source.join('') : (c.source||''),
+    execution_count: c.execution_count||null, editing:false,
+    output: c.outputs && c.outputs[0] ? { stdout: Array.isArray(c.outputs[0].text)?c.outputs[0].text.join(''):(c.outputs[0].text||''), stderr:'' } : null }));
+  renderCells();
+}
+async function refreshList() {
+  const list = await api.listNotebooks();
+  $('#nb-list').innerHTML = list.map(n=>`<option>${n}</option>`).join('') || '<option value="">(نوت‌بوکی نیست)</option>';
+}
+$('#add-code').onclick = () => { cells.push({cell_type:'code',source:'',execution_count:null,output:null}); renderCells(); };
+$('#add-md').onclick = () => { cells.push({cell_type:'markdown',source:'',editing:true}); renderCells(); };
+$('#run-all').onclick = async () => { for (let i=0;i<cells.length;i++) if (cells[i].cell_type==='code') await runCell(i); };
+$('#restart').onclick = async () => { await api.restartKernel(); status('کرنل ری‌استارت شد.'); };
+$('#nb-save').onclick = async () => {
+  const f = await api.saveNotebook($('#nb-name').value, toIpynb());
+  status('ذخیره شد: notebooks/' + f); refreshList();
+};
+$('#nb-open').onclick = async () => {
+  const n = $('#nb-list').value; if (!n) return;
+  fromIpynb(await api.loadNotebook(n));
+  $('#nb-name').value = n.replace(/\.ipynb$/,'');
+  status('باز شد: ' + n);
+};
+$('#nb-new').onclick = () => { cells = [{cell_type:'markdown',source:'# نوت‌بوک جدید',editing:false},{cell_type:'code',source:'print("سلام AI")',execution_count:null,output:null}]; renderCells(); };
+
+// ---------- Tabs / header ----------
+$('#tab-road').onclick = () => { $('#view-road').classList.remove('hidden'); $('#view-nb').classList.add('hidden'); $('#tab-road').classList.add('active'); $('#tab-nb').classList.remove('active'); };
+$('#tab-nb').onclick = () => { $('#view-nb').classList.remove('hidden'); $('#view-road').classList.add('hidden'); $('#tab-nb').classList.add('active'); $('#tab-road').classList.remove('active'); refreshList(); };
+$('#btn-push').onclick = async () => {
+  status('در حال پوش…');
+  const r = await api.gitPush($('#commit-msg').value);
+  status((r.ok ? '✅ پوش شد.\n' : '❌ پوش نشد:\n') + r.out);
+};
+$('#btn-update').onclick = async () => status(await api.checkUpdate());
+$('#btn-dir').onclick = async () => { const s = await api.setRepoDir(); status('پوشه‌ی ریپو: ' + s.repoDir); refreshList(); renderRoadmap(); };
+api.onUpdateStatus(s => status(s));
+
+cells = [{cell_type:'markdown',source:'# شروع\nاولین سلول کد رو اجرا کن (Shift+Enter).',editing:false},
+         {cell_type:'code',source:'print("سلام AI")',execution_count:null,output:null}];
+renderRoadmap(); renderCells(); refreshList();
+</script>
+</body>
+</html>

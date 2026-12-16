@@ -14,12 +14,60 @@ function saveSettings(s) { fs.mkdirSync(path.dirname(settingsPath()), { recursiv
 let settings = null;
 
 // ---------- Python kernel (persistent process, shared state) ----------
-let kernel = null, kernelBuf = '', pending = null;
+// NOTE: in the packaged AppImage __dirname lives inside app.asar, which an
+// external python3 cannot open. So the runner source is embedded here and
+// written to userData (a real path) before spawning.
+const RUNNER_SRC = `
+import sys, io, traceback, json
+ns = {"__name__": "__main__"}
+count = 0
+for line in sys.stdin:
+    try:
+        req = json.loads(line)
+    except Exception:
+        continue
+    code = req.get("code", "")
+    count += 1
+    out, err = io.StringIO(), io.StringIO()
+    old_out, old_err = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = out, err
+    try:
+        exec(compile(code, "<cell>", "exec"), ns)
+    except BaseException:
+        traceback.print_exc(file=err)
+    finally:
+        sys.stdout, sys.stderr = old_out, old_err
+    sys.stdout.write(json.dumps({"count": count, "stdout": out.getvalue(), "stderr": err.getvalue()}) + "\\n")
+    sys.stdout.flush()
+`;
+let kernel = null, kernelBuf = '', kernelErr = '', pending = null;
+function resolvePython() {
+  const candidates = [process.env.PYTHON, '/usr/bin/python3', '/usr/local/bin/python3', '/bin/python3'].filter(Boolean);
+  for (const c of candidates) { try { if (fs.existsSync(c)) return c; } catch {} }
+  return 'python3'; // last resort: PATH lookup
+}
+function kernelCwd() {
+  for (const dir of [settings && settings.repoDir, os.homedir(), app.getPath('userData')]) {
+    if (!dir) continue;
+    try { fs.mkdirSync(dir, { recursive: true }); return dir; } catch {}
+  }
+  return os.tmpdir();
+}
 function startKernel() {
-  const python = process.env.PYTHON || 'python3';
-  kernel = spawn(python, ['-u', path.join(__dirname, 'runner.py')], { cwd: settings.repoDir });
-  kernelBuf = '';
-  kernel.stdout.on('data', (d) => {
+  const runnerPath = path.join(app.getPath('userData'), 'kernel-runner.py');
+  fs.mkdirSync(path.dirname(runnerPath), { recursive: true });
+  fs.writeFileSync(runnerPath, RUNNER_SRC);
+  // Sanitize env: AppImage injects LD_LIBRARY_PATH/LD_PRELOAD pointing at
+  // bundled libs, which can break the system python3 child process.
+  const env = { ...process.env };
+  delete env.LD_LIBRARY_PATH; delete env.LD_PRELOAD;
+  delete env.PYTHONHOME; delete env.PYTHONPATH;
+  env.PATH = ['/usr/local/bin', '/usr/bin', '/bin', env.PATH || ''].filter(Boolean).join(':');
+  const python = resolvePython();
+  kernel = spawn(python, ['-u', runnerPath], { cwd: kernelCwd(), env });
+  kernelBuf = ''; kernelErr = '';
+  const proc = kernel;
+  proc.stdout.on('data', (d) => {
     kernelBuf += d.toString();
     let i;
     while ((i = kernelBuf.indexOf('\n')) >= 0) {
@@ -27,7 +75,17 @@ function startKernel() {
       if (pending) { const p = pending; pending = null; try { p.resolve(JSON.parse(line)); } catch { p.resolve({ count: 0, stdout: '', stderr: line }); } }
     }
   });
-  kernel.on('exit', () => { kernel = null; if (pending) { pending.resolve({ count: 0, stdout: '', stderr: 'کرنل پایتون متوقف شد.' }); pending = null; } });
+  proc.stderr.on('data', (d) => { kernelErr = (kernelErr + d.toString()).slice(-4000); });
+  const fail = (detail) => {
+    if (kernel === proc) kernel = null; // next run auto-restarts the kernel
+    if (pending) {
+      const p = pending; pending = null;
+      p.resolve({ count: 0, stdout: '', stderr: 'کرنل پایتون متوقف شد.' + (detail ? '\n' + detail : '') + '\nدوباره اجرا کن؛ کرنل خودکار ری‌استارت می‌شود.' });
+    }
+  };
+  proc.on('error', (e) => fail(`spawn ${python}: ${e.message}`));
+  proc.on('exit', (code, signal) => fail([kernelErr.trim(), `exit=${code}${signal ? ' signal=' + signal : ''}`].filter(Boolean).join('\n')));
+  proc.stdin.on('error', () => {});
 }
 function runCode(code) {
   return new Promise((resolve) => {
@@ -37,7 +95,8 @@ function runCode(code) {
         resolve({ count: 0, stdout: '', stderr: '⏱ زمان اجرا تمام شد (۳۰ ثانیه). کرنل ری‌استارت شد.' }); }
     }, 30000);
     pending = { resolve: (r) => { clearTimeout(timer); resolve(r); } };
-    kernel.stdin.write(JSON.stringify({ code }) + '\n');
+    try { kernel.stdin.write(JSON.stringify({ code }) + '\n'); }
+    catch (e) { pending = null; clearTimeout(timer); kernel = null; resolve({ count: 0, stdout: '', stderr: 'کرنل پایتون متوقف شد.\n' + e.message + '\nدوباره اجرا کن؛ کرنل خودکار ری‌استارت می‌شود.' }); }
   });
 }
 

@@ -52,7 +52,7 @@ function git(args) {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1180, height: 820, backgroundColor: '#14161a',
+    width: 1180, height: 820, backgroundColor: '#101114',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
   win.loadFile(path.join(__dirname, 'index.html'));

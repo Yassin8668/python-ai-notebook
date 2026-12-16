@@ -4,63 +4,154 @@
 <meta charset="utf-8">
 <title>Python AI Notebook</title>
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#14161a;color:#e6e8ec}
-  header{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#1b1e24;border-bottom:1px solid #2a2e37;flex-wrap:wrap}
-  header b{font-size:17px} .sp{flex:1}
-  button{background:#262b34;color:#e6e8ec;border:1px solid #3a404d;border-radius:8px;padding:7px 13px;cursor:pointer;font-family:inherit}
-  button:hover{background:#303744} button.primary{background:#2e6b4f;border-color:#3a8563}
-  button.active{background:#3a4a63;border-color:#55709e}
-  input,select{background:#101216;color:#e6e8ec;border:1px solid #3a404d;border-radius:8px;padding:7px 10px;font-family:inherit}
-  main{padding:18px;max-width:980px;margin:auto}
-  .module{background:#1b1e24;border:1px solid #2a2e37;border-radius:14px;padding:16px;margin-bottom:16px}
-  .module h2{margin:0 0 4px;font-size:18px} .goal{color:#9aa3b2;margin:0 0 10px}
-  .bar{height:8px;background:#101216;border-radius:99px;overflow:hidden;margin:8px 0 14px}
-  .bar i{display:block;height:100%;background:#4caf82;transition:width .3s}
-  .lesson{display:flex;gap:10px;padding:10px;border-top:1px solid #262b34;align-items:flex-start}
-  .lesson input{margin-top:4px;width:17px;height:17px}
-  .lesson .t{font-weight:600} .lesson.done .t{text-decoration:line-through;color:#8b93a3}
-  .why{color:#9aa3b2;font-size:13.5px} .ex{color:#c9b458;font-size:13.5px}
-  .min{color:#7d8595;font-size:12px;white-space:nowrap}
-  .project{background:#20261f;border:1px dashed #3a5a44;border-radius:10px;padding:10px 12px;margin-top:10px}
-  .phase{margin:26px 2px 12px;font-size:20px;color:#d8dee9}
-  .resources{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-  .resource{padding:4px 9px;border-radius:99px;font-size:12.5px;background:#202a38;border-color:#35465e;color:#bcd3f5}
-  .resource:hover{background:#29384d}
-  .cell{background:#1b1e24;border:1px solid #2a2e37;border-radius:12px;margin-bottom:12px;overflow:hidden}
-  .cell-head{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#20242d;font-size:12.5px;color:#9aa3b2}
-  .cell-head .sp{flex:1} .cell-head button{padding:3px 9px;font-size:12px}
-  textarea{width:100%;min-height:74px;background:#101216;color:#e8f0e8;border:0;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;direction:ltr;text-align:left;resize:vertical}
-  textarea.md{font-family:inherit;direction:rtl;text-align:right;color:#e6e8ec}
-  .out{padding:10px 12px;background:#0d0f12;font-family:ui-monospace,monospace;font-size:13.5px;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word}
-  .out .err{color:#ff8a8a} .mdview{padding:6px 14px;line-height:1.9}
-  .mdview code{background:#101216;padding:1px 6px;border-radius:5px;direction:ltr}
-  #status{color:#9fd8b8;font-size:13px;white-space:pre-wrap}
-  footer{text-align:center;color:#6b7280;padding:22px;font-size:13px}
+  @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}
+  :root{
+    --bg:#101114; --bg2:#141519; --panel:#17181d; --panel2:#1c1d23; --line:#24252d; --line2:#2e2f39;
+    --text:#e8e7e3; --muted:#9b9aa3; --faint:#6d6c76;
+    --accent:#8fa8c4; --accent-dim:#3d4c60; --accent-bg:#1d2531;
+    --amber:#c2a15c; --ok:#8fb996; --err:#d98c8c;
+    --mono:ui-monospace,'JetBrains Mono','Fira Code',Menlo,Consolas,monospace;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);
+       display:flex;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent-dim);color:#fff}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#2a2b33;border-radius:99px;border:2px solid var(--bg)}
+  ::-webkit-scrollbar-thumb:hover{background:#383945}
+  ::-webkit-scrollbar-track{background:transparent}
+  :focus-visible{outline:2px solid var(--accent-dim);outline-offset:2px}
+
+  /* ---------- Sidebar ---------- */
+  aside{width:252px;flex:none;background:var(--bg2);border-inline-end:1px solid var(--line);
+        display:flex;flex-direction:column;padding:22px 18px 16px;gap:6px;position:sticky;top:0;height:100vh}
+  .brand{font-size:16.5px;font-weight:700;letter-spacing:-.2px;line-height:1.5}
+  .brand small{display:block;font-size:12px;font-weight:400;color:var(--faint);margin-top:2px}
+  .nav{margin-top:22px;display:flex;flex-direction:column;gap:4px}
+  .nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:1px solid transparent;
+        color:var(--muted);border-radius:10px;padding:9px 12px;font-size:14.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .nav button:hover{color:var(--text);background:var(--panel)}
+  .nav button.active{color:var(--text);background:var(--panel2);border-color:var(--line)}
+  .nav .dot{width:6px;height:6px;border-radius:99px;background:var(--line2);flex:none}
+  .nav button.active .dot{background:var(--accent)}
+  .side-progress{margin-top:26px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+        display:flex;align-items:center;gap:13px}
+  .ring{flex:none;transform:rotate(-90deg)}
+  .ring .track{stroke:var(--line2)} .ring .fill{stroke:var(--accent);transition:stroke-dashoffset .5s ease}
+  .side-progress .num{font-size:19px;font-weight:700;line-height:1.3}
+  .side-progress .lbl{font-size:12px;color:var(--muted)}
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:7px}
+  .side-foot input{width:100%}
+  footer{text-align:center;color:var(--faint);font-size:12px;padding-top:12px;letter-spacing:.4px}
+
+  /* ---------- Controls ---------- */
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:9px;
+        padding:7px 14px;cursor:pointer;font-family:inherit;font-size:13.5px;transition:.15s}
+  button:hover{border-color:#3d3e4a;background:#21222a}
+  button:active{transform:translateY(1px)}
+  button.primary{background:var(--accent-bg);border-color:var(--accent-dim);color:#c9d8ea}
+  button.primary:hover{background:#232e3d;border-color:#4c5f78}
+  input,select{background:#0d0e11;color:var(--text);border:1px solid var(--line2);border-radius:9px;
+        padding:7px 11px;font-family:inherit;font-size:13.5px}
+  input::placeholder{color:var(--faint)}
+  input:focus,select:focus{outline:none;border-color:var(--accent-dim)}
+
+  /* ---------- Main ---------- */
+  main{flex:1;min-width:0;overflow-y:auto;padding:34px 40px 30px}
+  .wrap{max-width:900px;margin:auto}
+  #status{color:var(--ok);font-size:13.5px;white-space:pre-wrap;margin-bottom:14px}
+  #status:empty{margin:0}
+  .hero h1{margin:0;font-size:27px;font-weight:750;letter-spacing:-.3px}
+  .hero p{color:var(--muted);margin:8px 0 0;max-width:640px}
+  .hero-meta{display:flex;align-items:center;gap:14px;margin-top:20px}
+  .bar{height:5px;background:var(--line);border-radius:99px;overflow:hidden;flex:1}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-dim),var(--accent));border-radius:99px;transition:width .45s ease}
+  .hero-meta span{color:var(--muted);font-size:13px;white-space:nowrap}
+  .phase{display:flex;align-items:center;gap:14px;margin:38px 0 14px;font-size:15px;font-weight:700;color:var(--text)}
+  .phase::after{content:'';flex:1;height:1px;background:var(--line)}
+  .phase .ph-num{color:var(--accent);font-size:12.5px;border:1px solid var(--accent-dim);border-radius:99px;padding:1px 10px;background:var(--accent-bg)}
+  .module{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px 14px;margin-bottom:14px}
+  .module-head{display:flex;align-items:flex-start;gap:14px}
+  .module h2{margin:0;font-size:17px;font-weight:700}
+  .goal{color:var(--muted);margin:3px 0 0;font-size:13.5px}
+  .pct{margin-inline-start:auto;flex:none;color:var(--muted);font-size:12.5px;border:1px solid var(--line);
+       border-radius:99px;padding:2px 11px;background:var(--bg2)}
+  .module .bar{margin:14px 0 6px}
+  .lesson{display:flex;gap:12px;padding:13px 10px;border-top:1px solid var(--line);align-items:flex-start;border-radius:8px;transition:background .15s}
+  .lesson:hover{background:var(--panel2)}
+  .lesson input[type=checkbox]{appearance:none;padding:0;width:19px;height:19px;flex:none;margin-top:5px;border:1.5px solid var(--line2);
+       border-radius:6px;background:var(--bg2);cursor:pointer;position:relative;transition:.15s}
+  .lesson input[type=checkbox]:hover{border-color:var(--accent-dim)}
+  .lesson input[type=checkbox]:checked{background:var(--accent-dim);border-color:var(--accent-dim)}
+  .lesson input[type=checkbox]:checked::after{content:'';position:absolute;inset:0;
+       background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5 5 9 9.5 3.5' fill='none' stroke='%23e8e7e3' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+  .lesson .t{font-weight:650;font-size:15px}
+  .lesson.done .t{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--line2)}
+  .lesson.done .why,.lesson.done .ex{opacity:.55}
+  .why{color:var(--muted);font-size:13.5px}
+  .ex{color:var(--amber);font-size:13.5px;opacity:.92}
+  .min{color:var(--faint);font-size:12px;white-space:nowrap;margin-top:5px}
+  .resources{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .resource{padding:3px 11px;border-radius:99px;font-size:12px;background:transparent;border:1px solid var(--line2);color:var(--muted)}
+  .resource:hover{color:#c9d8ea;border-color:var(--accent-dim);background:var(--accent-bg)}
+  .project{border:1px dashed var(--line2);border-radius:10px;padding:11px 14px;margin:12px 0 8px;color:var(--muted);font-size:13.5px;background:var(--bg2)}
+  .project b{color:var(--text);font-weight:650}
+
+  /* ---------- Notebook ---------- */
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px;
+       background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+  .toolbar .sep{width:1px;height:22px;background:var(--line2);margin:0 2px}
+  .cell{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;transition:border-color .15s}
+  .cell:focus-within{border-color:var(--accent-dim)}
+  .cell-head{display:flex;gap:6px;align-items:center;padding:7px 12px;font-size:12px;color:var(--faint);border-bottom:1px solid var(--line)}
+  .cell-head .kind{color:var(--muted);font-weight:600}
+  .cell-head .sp{flex:1}
+  .cell-head button{padding:2px 10px;font-size:12px;background:transparent;border-color:transparent;color:var(--muted)}
+  .cell-head button:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}
+  textarea{width:100%;min-height:76px;background:#0d0e11;color:#dfe3da;border:0;padding:14px 16px;
+       font-family:var(--mono);font-size:13.5px;line-height:1.7;direction:ltr;text-align:left;resize:vertical;tab-size:4}
+  textarea:focus{outline:none}
+  textarea.md{font-family:inherit;direction:rtl;text-align:right;color:var(--text);background:var(--bg2)}
+  .out{padding:12px 16px;background:#0b0c0f;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;
+       direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;color:#c8cec2}
+  .out .err{color:var(--err)}
+  .mdview{padding:14px 18px;line-height:1.95}
+  .mdview h1{font-size:21px;margin:.2em 0 .4em}.mdview h2{font-size:17px}.mdview h3{font-size:15px}
+  .mdview code{background:#0d0e11;border:1px solid var(--line);padding:1px 7px;border-radius:6px;direction:ltr;font-family:var(--mono);font-size:12.5px}
+  .empty{border:1px dashed var(--line2);border-radius:var(--r);padding:38px;text-align:center;color:var(--faint)}
   .hidden{display:none}
+  @media (max-width:820px){aside{width:200px;padding:16px 12px}main{padding:22px 18px}}
 </style>
 </head>
 <body>
-<header>
-  <b>🤖 AI Engineering از صفر</b>
-  <button id="tab-road" class="active">نقشه راه</button>
-  <button id="tab-nb">نوت‌بوک</button>
-  <span class="sp"></span>
-  <input id="commit-msg" placeholder="پیام کامیت (اختیاری)" size="20">
-  <button id="btn-push" class="primary">⬆ پوش کردن</button>
-  <button id="btn-update">بررسی آپدیت</button>
-  <button id="btn-dir">پوشه‌ی ریپو</button>
-</header>
-<main>
+<aside>
+  <div class="brand">AI Engineering از صفر<small>مسیر یادگیری یاس — پایتون تا ایجنت</small></div>
+  <nav class="nav">
+    <button id="tab-road" class="active"><span class="dot"></span>نقشه راه</button>
+    <button id="tab-nb"><span class="dot"></span>نوت‌بوک</button>
+  </nav>
+  <div class="side-progress" id="side-progress"></div>
+  <div class="side-foot">
+    <input id="commit-msg" placeholder="پیام کامیت (اختیاری)">
+    <button id="btn-push" class="primary">⬆ پوش کردن</button>
+    <button id="btn-update">بررسی آپدیت</button>
+    <button id="btn-dir">پوشه‌ی ریپو</button>
+    <footer>made by Ghost</footer>
+  </div>
+</aside>
+<main><div class="wrap">
   <div id="status"></div>
   <section id="view-road"></section>
   <section id="view-nb" class="hidden">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+    <div class="toolbar">
       <select id="nb-list"></select>
       <button id="nb-open">باز کن</button>
       <input id="nb-name" placeholder="نام نوت‌بوک" value="تمرین-۱">
       <button id="nb-save" class="primary">ذخیره</button>
       <button id="nb-new">جدید</button>
-      <span class="sp" style="flex:1"></span>
+      <span class="sep"></span>
       <button id="add-code">+ سلول کد</button>
       <button id="add-md">+ سلول نوت</button>
       <button id="run-all">▶ اجرای همه</button>
@@ -68,8 +159,7 @@
     </div>
     <div id="cells"></div>
   </section>
-</main>
-<footer>made by Ghost</footer>
+</div></main>
 <script>
 const $ = s => document.querySelector(s);
 const status = t => { $('#status').textContent = t; };
@@ -81,14 +171,22 @@ async function renderRoadmap() {
   progress = await api.loadProgress();
   const total = rm.modules.reduce((a,m)=>a+m.lessons.length,0);
   const done = rm.modules.reduce((a,m)=>a+m.lessons.filter(l=>progress[l.id]).length,0);
-  let h = `<h1 style="margin:4px 0">${rm.title}</h1><p style="color:#9aa3b2">${rm.pace}</p>
-    <div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>
-    <p>${done} از ${total} درس — ${total?Math.round(done/total*100):0}٪</p>`;
+  const pctAll = total ? Math.round(done/total*100) : 0;
+  const C = 2*Math.PI*26;
+  $('#side-progress').innerHTML = `<svg class="ring" width="62" height="62" viewBox="0 0 62 62">
+      <circle class="track" cx="31" cy="31" r="26" fill="none" stroke-width="5"/>
+      <circle class="fill" cx="31" cy="31" r="26" fill="none" stroke-width="5" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pctAll/100)}"/></svg>
+    <div><div class="num">${pctAll}٪</div><div class="lbl">${done} از ${total} درس تمام شده</div></div>`;
+  let h = `<div class="hero"><h1>${rm.title}</h1><p>${rm.pace}</p>
+    <div class="hero-meta"><div class="bar"><i style="width:${pctAll}%"></i></div>
+    <span>${done} / ${total} درس</span></div></div>`;
   let lastPhase = '';
   for (const m of rm.modules) {
-    if (m.phase && m.phase !== lastPhase) { h += `<h2 class="phase">${m.phase}</h2>`; lastPhase = m.phase; }
+    if (m.phase && m.phase !== lastPhase) { h += `<h2 class="phase"><span class="ph-num">${m.phase.split('—')[0].trim()}</span>${m.phase.split('—').slice(1).join('—').trim() || m.phase}</h2>`; lastPhase = m.phase; }
     const md = m.lessons.filter(l=>progress[l.id]).length;
-    h += `<div class="module"><h2>${m.title}</h2><p class="goal">${m.goal}</p>
+    h += `<div class="module"><div class="module-head"><div><h2>${m.title}</h2><p class="goal">${m.goal}</p></div>
+      <span class="pct">${md} از ${m.lessons.length}</span></div>
       <div class="bar"><i style="width:${md/m.lessons.length*100}%"></i></div>`;
     for (const l of m.lessons) {
       const resources = (l.resources || []).map(r =>
@@ -100,7 +198,7 @@ async function renderRoadmap() {
         <div class="resources">${resources}</div></div>
         <span class="min">${l.minutes} دقیقه</span></div>`;
     }
-    h += `<div class="project">🎯 ${m.project}</div></div>`;
+    h += `<div class="project"><b>پروژه‌ی ماژول</b> — ${m.project}</div></div>`;
   }
   $('#view-road').innerHTML = h;
   document.querySelectorAll('[data-url]').forEach(b => b.onclick = () => api.openExternal(b.dataset.url));
@@ -124,11 +222,11 @@ function mdRender(t) {
   }).join('');
 }
 function renderCells() {
-  const box = $('#cells'); box.innerHTML = '';
+  const box = $('#cells'); box.innerHTML = cells.length ? '' : '<div class="empty">نوت‌بوک خالیه. یه سلول کد یا نوت اضافه کن.</div>';
   cells.forEach((c, i) => {
     const div = document.createElement('div'); div.className = 'cell';
     const isCode = c.cell_type === 'code';
-    div.innerHTML = `<div class="cell-head"><span>${isCode ? 'کد' + (c.execution_count ? ' ['+c.execution_count+']' : '') : 'نوت'}</span><span class="sp"></span>
+    div.innerHTML = `<div class="cell-head"><span class="kind">${isCode ? 'کد' + (c.execution_count ? ' ['+c.execution_count+']' : '') : 'نوت'}</span><span class="sp"></span>
       ${isCode ? '<button data-a="run">▶ اجرا</button>' : '<button data-a="toggle">ویرایش/نمایش</button>'}
       <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">حذف</button></div>`;
     if (isCode || c.editing) {

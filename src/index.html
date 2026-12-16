@@ -22,6 +22,10 @@
   .why{color:#9aa3b2;font-size:13.5px} .ex{color:#c9b458;font-size:13.5px}
   .min{color:#7d8595;font-size:12px;white-space:nowrap}
   .project{background:#20261f;border:1px dashed #3a5a44;border-radius:10px;padding:10px 12px;margin-top:10px}
+  .phase{margin:26px 2px 12px;font-size:20px;color:#d8dee9}
+  .resources{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .resource{padding:4px 9px;border-radius:99px;font-size:12.5px;background:#202a38;border-color:#35465e;color:#bcd3f5}
+  .resource:hover{background:#29384d}
   .cell{background:#1b1e24;border:1px solid #2a2e37;border-radius:12px;margin-bottom:12px;overflow:hidden}
   .cell-head{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#20242d;font-size:12.5px;color:#9aa3b2}
   .cell-head .sp{flex:1} .cell-head button{padding:3px 9px;font-size:12px}
@@ -37,7 +41,7 @@
 </head>
 <body>
 <header>
-  <b>🐍 پایتون برای AI</b>
+  <b>🤖 AI Engineering از صفر</b>
   <button id="tab-road" class="active">نقشه راه</button>
   <button id="tab-nb">نوت‌بوک</button>
   <span class="sp"></span>
@@ -80,20 +84,26 @@ async function renderRoadmap() {
   let h = `<h1 style="margin:4px 0">${rm.title}</h1><p style="color:#9aa3b2">${rm.pace}</p>
     <div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>
     <p>${done} از ${total} درس — ${total?Math.round(done/total*100):0}٪</p>`;
+  let lastPhase = '';
   for (const m of rm.modules) {
+    if (m.phase && m.phase !== lastPhase) { h += `<h2 class="phase">${m.phase}</h2>`; lastPhase = m.phase; }
     const md = m.lessons.filter(l=>progress[l.id]).length;
     h += `<div class="module"><h2>${m.title}</h2><p class="goal">${m.goal}</p>
       <div class="bar"><i style="width:${md/m.lessons.length*100}%"></i></div>`;
     for (const l of m.lessons) {
+      const resources = (l.resources || []).map(r =>
+        `<button class="resource" data-url="${esc(r.url)}" title="${esc(r.url)}">↗ ${esc(r.title)} · رایگان · ${esc(r.lang || 'EN')}</button>`).join('');
       h += `<div class="lesson ${progress[l.id]?'done':''}">
         <input type="checkbox" data-lesson="${l.id}" ${progress[l.id]?'checked':''}>
         <div style="flex:1"><div class="t">${l.title}</div>
-        <div class="why">${l.why}</div><div class="ex">تمرین: ${l.exercise}</div></div>
+        <div class="why">${l.why}</div><div class="ex">تمرین: ${l.exercise}</div>
+        <div class="resources">${resources}</div></div>
         <span class="min">${l.minutes} دقیقه</span></div>`;
     }
     h += `<div class="project">🎯 ${m.project}</div></div>`;
   }
   $('#view-road').innerHTML = h;
+  document.querySelectorAll('[data-url]').forEach(b => b.onclick = () => api.openExternal(b.dataset.url));
   document.querySelectorAll('[data-lesson]').forEach(cb => cb.onchange = async () => {
     progress[cb.dataset.lesson] = cb.checked;
     await api.saveProgress(progress);

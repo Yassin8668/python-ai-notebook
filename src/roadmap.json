@@ -1,1 +1,2052 @@
-{"modules":[{"goal":"پایتون رو سریع و تمیز بنویسی؛ فقط چیزی که در AI لازم داری.","id":"m1","lessons":[{"exercise":"سن و معدلت رو بگیر و با f-string چاپ کن.","id":"m1l1","minutes":40,"title":"متغیر، تایپ و ورودی/خروجی","why":"پایه‌ی همه‌ی کد AI؛ داده اول متغیر می‌شه."},{"exercise":"اعداد ۱ تا ۱۰۰؛ فقط مضرب‌های ۳ و ۵ رو چاپ کن.","id":"m1l2","minutes":45,"title":"شرط و حلقه","why":"منطق تصمیم و پردازش دسته‌ای داده."},{"exercise":"تابع میانگین و انحراف معیار با تایپ بنویس.","id":"m1l3","minutes":45,"title":"تابع و return","why":"مدل و پایپ‌لاین یعنی تابع‌های کوچک قابل تست."},{"exercise":"لیست نمره‌ها رو به دیکشنری آمار تبدیل کن.","id":"m1l4","minutes":50,"title":"list, dict, set, tuple","why":"داده‌ی AI تقریباً همیشه لیست و دیکشنریه (JSON)."},{"exercise":"از لیست دما، فقط بالای ۳۰ رو به فارنهایت تبدیل کن.","id":"m1l5","minutes":40,"title":"comprehension و lambda","why":"تمیز کردن داده در یک خط."},{"exercise":"قالب پرامپت با متغیر بساز و چاپ کن.","id":"m1l6","minutes":40,"title":"رشته و f-string پیشرفته","why":"پرامپت‌سازی یعنی کار با رشته."},{"exercise":"تقسیم امن بنویس که خطا رو مدیریت کنه.","id":"m1l7","minutes":40,"title":"خطا و exception","why":"API و مدل خطا می‌دن؛ کدت نباید بترکه."}],"project":"مینی‌پروژه: ماشین‌حساب آمار نمره‌ها در ترمینال (ورودی، تابع، دیکشنری، مدیریت خطا).","title":"ماژول ۱ — هسته‌ی زبان"},{"goal":"کدت از اسکریپت یک‌بارمصرف به پروژه‌ی واقعی تبدیل بشه.","id":"m2","lessons":[{"exercise":"پروژه uv با src و tests بساز (درس روز ۱).","id":"m2l1","minutes":45,"title":"ماژول، import و ساختار پروژه","why":"پروژه‌ی AI چند فایله؛ ساختار درست نجاتت می‌ده."},{"exercise":"uv init --package و اضافه کردن pytest.","id":"m2l2","minutes":40,"title":"uv، محیط مجازی و پکیج","why":"هر مدل و کتابخانه نسخه‌ی خودش رو می‌خواد."},{"exercise":"نتایج رو در JSON ذخیره و دوباره بخون.","id":"m2l3","minutes":45,"title":"فایل، JSON و CSV","why":"داده و خروجی مدل فایلن."},{"exercise":"dataclass برای یک نمونه‌ی داده تعریف کن.","id":"m2l4","minutes":45,"title":"type hints و dataclass","why":"ورودی/خروجی مدل باید تایپ مشخص داشته باشه."},{"exercise":"کلاس Dataset ساده با متد summary بساز.","id":"m2l5","minutes":50,"title":"OOP در حد لازم","why":"کلاس مدل و کلاینت API رو می‌فهمی و می‌نویسی."},{"exercise":"برای تابع میانگین سه تست بنویس و پاس کن.","id":"m2l6","minutes":45,"title":"تست با pytest","why":"بدون تست، تغییر مدل یعنی قمار."},{"exercise":"پروژه‌ت رو کامیت و پوش کن.","id":"m2l7","minutes":40,"title":"گیت و گیت‌هاب","why":"رزومه و همکاری؛ همین اپ هم با گیت آپدیت می‌شه."}],"project":"مینی‌پروژه: بازنویسی مهندسی یکی از ابزارهای خودت با ساختار پروژه و تست.","title":"ماژول ۲ — پایتون مهندسی"},{"goal":"NumPy و Pandas؛ زبان مشترک همه‌ی ML.","id":"m3","lessons":[{"exercise":"آرایه‌ی نمره بساز و میانگین/ماکس بگیر.","id":"m3l1","minutes":45,"title":"NumPy: آرایه و ساخت","why":"مدل‌ها روی آرایه کار می‌کنن، نه لیست."},{"exercise":"نرمال‌سازی داده بدون حلقه.","id":"m3l2","minutes":50,"title":"برداری‌سازی و broadcasting","why":"سرعت ML از همین میاد."},{"exercise":"یک CSV بخون و info و describe بگیر.","id":"m3l3","minutes":45,"title":"Pandas: DataFrame و خواندن CSV","why":"داده‌ی واقعی جدوله."},{"exercise":"مقادیر گمشده رو پیدا و مدیریت کن.","id":"m3l4","minutes":50,"title":"فیلتر، انتخاب و تمیز کردن داده","why":"۸۰٪ کار AI تمیز کردن داده‌ست."},{"exercise":"میانگین نمره به تفکیک درس.","id":"m3l5","minutes":45,"title":"groupby و تجمیع","why":"خلاصه‌سازی داده برای فهم و گزارش."},{"exercise":"نمودار خطی دما در هفته بکش.","id":"m3l6","minutes":40,"title":"matplotlib در حد نمودار","why":"مدل رو باید ببینی تا بفهمی."},{"exercise":"گزارش آماری یک دیتاست کوچک بنویس.","id":"m3l7","minutes":45,"title":"آمار توصیفی با داده‌ی واقعی","why":"قبل از مدل، داده رو بشناس."}],"project":"مینی‌پروژه: تحلیل یک دیتاست واقعی (مثلاً داده‌ی سنسور یا نمره‌ها) با Pandas و نمودار.","title":"ماژول ۳ — پایتون داده"},{"goal":"صدا زدن مدل‌ها و ساختن محصول AI با پایتون.","id":"m4","lessons":[{"exercise":"به یک API عمومی GET بزن و JSON رو چاپ کن.","id":"m4l1","minutes":45,"title":"HTTP و API با requests/httpx","why":"مدل‌ها پشت API هستن."},{"exercise":"کلید رو از env بخون، نه از کد.","id":"m4l2","minutes":35,"title":"کلید API و متغیر محیطی امن","why":"کلید نباید توی کد و گیت باشه."},{"exercise":"پاسخ JSON مدل رو پارس و اعتبارسنجی کن.","id":"m4l3","minutes":45,"title":"کار با JSON خروجی مدل","why":"خروجی ساخت‌یافته یعنی محصول قابل اعتماد."},{"exercise":"سه درخواست هم‌زمان با asyncio بفرست.","id":"m4l4","minutes":50,"title":"async در حد صدا زدن API","why":"چند درخواست هم‌زمان بدون قفل شدن."},{"exercise":"برای کلاینت API لاگ و retry ساده بذار.","id":"m4l5","minutes":40,"title":"logging و مدیریت خطای شبکه","why":"در محصول واقعی باید بفهمی چی خراب شد."},{"exercise":"CLI با argparse برای یک کار AI بساز.","id":"m4l6","minutes":45,"title":"ساخت CLI کوچک","why":"ابزار AI خودت رو از ترمینال اجرا کن."},{"exercise":"یک اسکریپت چت ساده با API مدل بنویس.","id":"m4l7","minutes":50,"title":"اولین تماس با مدل زبانی","why":"جمع‌بندی همه‌چیز: پرامپت، API، JSON، خطا."}],"project":"مینی‌پروژه: ابزار CLI که متن رو با API مدل خلاصه می‌کنه، با تست و لاگ.","title":"ماژول ۴ — پایتون AI"}],"pace":"روزی ۴۵ تا ۶۰ دقیقه، حدود ۳ تا ۴ هفته‌ی سبک تا فینال‌ها. روز بد = ۱۵ دقیقه، هرگز صفر.","title":"پایتون برای AI Engineering"}
+{
+  "modules": [
+    {
+      "goal": "پایتون رو سریع و تمیز بنویسی؛ فقط چیزی که در AI لازم داری.",
+      "id": "m1",
+      "lessons": [
+        {
+          "exercise": "سن و معدلت رو بگیر و با f-string چاپ کن.",
+          "id": "m1l1",
+          "minutes": 40,
+          "title": "متغیر، تایپ و ورودی/خروجی",
+          "why": "پایه‌ی همه‌ی کد AI؛ داده اول متغیر می‌شه.",
+          "resources": [
+            {
+              "title": "Python Tutorial",
+              "url": "https://docs.python.org/3/tutorial/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "roadmap.sh Python",
+              "url": "https://roadmap.sh/python",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "اعداد ۱ تا ۱۰۰؛ فقط مضرب‌های ۳ و ۵ رو چاپ کن.",
+          "id": "m1l2",
+          "minutes": 45,
+          "title": "شرط و حلقه",
+          "why": "منطق تصمیم و پردازش دسته‌ای داده.",
+          "resources": [
+            {
+              "title": "Python Tutorial",
+              "url": "https://docs.python.org/3/tutorial/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "roadmap.sh Python",
+              "url": "https://roadmap.sh/python",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "تابع میانگین و انحراف معیار با تایپ بنویس.",
+          "id": "m1l3",
+          "minutes": 45,
+          "title": "تابع و return",
+          "why": "مدل و پایپ‌لاین یعنی تابع‌های کوچک قابل تست.",
+          "resources": [
+            {
+              "title": "Python Tutorial",
+              "url": "https://docs.python.org/3/tutorial/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "roadmap.sh Python",
+              "url": "https://roadmap.sh/python",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "لیست نمره‌ها رو به دیکشنری آمار تبدیل کن.",
+          "id": "m1l4",
+          "minutes": 50,
+          "title": "list, dict, set, tuple",
+          "why": "داده‌ی AI تقریباً همیشه لیست و دیکشنریه (JSON).",
+          "resources": [
+            {
+              "title": "Python Tutorial",
+              "url": "https://docs.python.org/3/tutorial/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "roadmap.sh Python",
+              "url": "https://roadmap.sh/python",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "از لیست دما، فقط بالای ۳۰ رو به فارنهایت تبدیل کن.",
+          "id": "m1l5",
+          "minutes": 40,
+          "title": "comprehension و lambda",
+          "why": "تمیز کردن داده در یک خط.",
+          "resources": [
+            {
+              "title": "Python Tutorial",
+              "url": "https://docs.python.org/3/tutorial/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "roadmap.sh Python",
+              "url": "https://roadmap.sh/python",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "قالب پرامپت با متغیر بساز و چاپ کن.",
+          "id": "m1l6",
+          "minutes": 40,
+          "title": "رشته و f-string پیشرفته",
+          "why": "پرامپت‌سازی یعنی کار با رشته.",
+          "resources": [
+            {
+              "title": "Python Tutorial",
+              "url": "https://docs.python.org/3/tutorial/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "roadmap.sh Python",
+              "url": "https://roadmap.sh/python",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "تقسیم امن بنویس که خطا رو مدیریت کنه.",
+          "id": "m1l7",
+          "minutes": 40,
+          "title": "خطا و exception",
+          "why": "API و مدل خطا می‌دن؛ کدت نباید بترکه.",
+          "resources": [
+            {
+              "title": "Python Tutorial",
+              "url": "https://docs.python.org/3/tutorial/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "roadmap.sh Python",
+              "url": "https://roadmap.sh/python",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ],
+      "project": "مینی‌پروژه: ماشین‌حساب آمار نمره‌ها در ترمینال (ورودی، تابع، دیکشنری، مدیریت خطا).",
+      "title": "ماژول ۱ — هسته‌ی زبان",
+      "phase": "فاز ۰ — پایتون برای AI"
+    },
+    {
+      "goal": "کدت از اسکریپت یک‌بارمصرف به پروژه‌ی واقعی تبدیل بشه.",
+      "id": "m2",
+      "lessons": [
+        {
+          "exercise": "پروژه uv با src و tests بساز (درس روز ۱).",
+          "id": "m2l1",
+          "minutes": 45,
+          "title": "ماژول، import و ساختار پروژه",
+          "why": "پروژه‌ی AI چند فایله؛ ساختار درست نجاتت می‌ده.",
+          "resources": [
+            {
+              "title": "Python Docs",
+              "url": "https://docs.python.org/3/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "uv Docs",
+              "url": "https://docs.astral.sh/uv/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "uv init --package و اضافه کردن pytest.",
+          "id": "m2l2",
+          "minutes": 40,
+          "title": "uv، محیط مجازی و پکیج",
+          "why": "هر مدل و کتابخانه نسخه‌ی خودش رو می‌خواد.",
+          "resources": [
+            {
+              "title": "Python Docs",
+              "url": "https://docs.python.org/3/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "uv Docs",
+              "url": "https://docs.astral.sh/uv/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "نتایج رو در JSON ذخیره و دوباره بخون.",
+          "id": "m2l3",
+          "minutes": 45,
+          "title": "فایل، JSON و CSV",
+          "why": "داده و خروجی مدل فایلن.",
+          "resources": [
+            {
+              "title": "Python Docs",
+              "url": "https://docs.python.org/3/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "uv Docs",
+              "url": "https://docs.astral.sh/uv/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "dataclass برای یک نمونه‌ی داده تعریف کن.",
+          "id": "m2l4",
+          "minutes": 45,
+          "title": "type hints و dataclass",
+          "why": "ورودی/خروجی مدل باید تایپ مشخص داشته باشه.",
+          "resources": [
+            {
+              "title": "Python Docs",
+              "url": "https://docs.python.org/3/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "uv Docs",
+              "url": "https://docs.astral.sh/uv/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "کلاس Dataset ساده با متد summary بساز.",
+          "id": "m2l5",
+          "minutes": 50,
+          "title": "OOP در حد لازم",
+          "why": "کلاس مدل و کلاینت API رو می‌فهمی و می‌نویسی.",
+          "resources": [
+            {
+              "title": "Python Docs",
+              "url": "https://docs.python.org/3/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "uv Docs",
+              "url": "https://docs.astral.sh/uv/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "برای تابع میانگین سه تست بنویس و پاس کن.",
+          "id": "m2l6",
+          "minutes": 45,
+          "title": "تست با pytest",
+          "why": "بدون تست، تغییر مدل یعنی قمار.",
+          "resources": [
+            {
+              "title": "Python Docs",
+              "url": "https://docs.python.org/3/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "uv Docs",
+              "url": "https://docs.astral.sh/uv/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "پروژه‌ت رو کامیت و پوش کن.",
+          "id": "m2l7",
+          "minutes": 40,
+          "title": "گیت و گیت‌هاب",
+          "why": "رزومه و همکاری؛ همین اپ هم با گیت آپدیت می‌شه.",
+          "resources": [
+            {
+              "title": "Python Docs",
+              "url": "https://docs.python.org/3/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "uv Docs",
+              "url": "https://docs.astral.sh/uv/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ],
+      "project": "مینی‌پروژه: بازنویسی مهندسی یکی از ابزارهای خودت با ساختار پروژه و تست.",
+      "title": "ماژول ۲ — پایتون مهندسی",
+      "phase": "فاز ۰ — پایتون برای AI"
+    },
+    {
+      "goal": "NumPy و Pandas؛ زبان مشترک همه‌ی ML.",
+      "id": "m3",
+      "lessons": [
+        {
+          "exercise": "آرایه‌ی نمره بساز و میانگین/ماکس بگیر.",
+          "id": "m3l1",
+          "minutes": 45,
+          "title": "NumPy: آرایه و ساخت",
+          "why": "مدل‌ها روی آرایه کار می‌کنن، نه لیست.",
+          "resources": [
+            {
+              "title": "NumPy Learn",
+              "url": "https://numpy.org/learn/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Pandas Getting Started",
+              "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Matplotlib Tutorials",
+              "url": "https://matplotlib.org/stable/tutorials/index.html",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "نرمال‌سازی داده بدون حلقه.",
+          "id": "m3l2",
+          "minutes": 50,
+          "title": "برداری‌سازی و broadcasting",
+          "why": "سرعت ML از همین میاد.",
+          "resources": [
+            {
+              "title": "NumPy Learn",
+              "url": "https://numpy.org/learn/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Pandas Getting Started",
+              "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Matplotlib Tutorials",
+              "url": "https://matplotlib.org/stable/tutorials/index.html",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "یک CSV بخون و info و describe بگیر.",
+          "id": "m3l3",
+          "minutes": 45,
+          "title": "Pandas: DataFrame و خواندن CSV",
+          "why": "داده‌ی واقعی جدوله.",
+          "resources": [
+            {
+              "title": "NumPy Learn",
+              "url": "https://numpy.org/learn/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Pandas Getting Started",
+              "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Matplotlib Tutorials",
+              "url": "https://matplotlib.org/stable/tutorials/index.html",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "مقادیر گمشده رو پیدا و مدیریت کن.",
+          "id": "m3l4",
+          "minutes": 50,
+          "title": "فیلتر، انتخاب و تمیز کردن داده",
+          "why": "۸۰٪ کار AI تمیز کردن داده‌ست.",
+          "resources": [
+            {
+              "title": "NumPy Learn",
+              "url": "https://numpy.org/learn/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Pandas Getting Started",
+              "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Matplotlib Tutorials",
+              "url": "https://matplotlib.org/stable/tutorials/index.html",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "میانگین نمره به تفکیک درس.",
+          "id": "m3l5",
+          "minutes": 45,
+          "title": "groupby و تجمیع",
+          "why": "خلاصه‌سازی داده برای فهم و گزارش.",
+          "resources": [
+            {
+              "title": "NumPy Learn",
+              "url": "https://numpy.org/learn/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Pandas Getting Started",
+              "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Matplotlib Tutorials",
+              "url": "https://matplotlib.org/stable/tutorials/index.html",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "نمودار خطی دما در هفته بکش.",
+          "id": "m3l6",
+          "minutes": 40,
+          "title": "matplotlib در حد نمودار",
+          "why": "مدل رو باید ببینی تا بفهمی.",
+          "resources": [
+            {
+              "title": "NumPy Learn",
+              "url": "https://numpy.org/learn/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Pandas Getting Started",
+              "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Matplotlib Tutorials",
+              "url": "https://matplotlib.org/stable/tutorials/index.html",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "گزارش آماری یک دیتاست کوچک بنویس.",
+          "id": "m3l7",
+          "minutes": 45,
+          "title": "آمار توصیفی با داده‌ی واقعی",
+          "why": "قبل از مدل، داده رو بشناس.",
+          "resources": [
+            {
+              "title": "NumPy Learn",
+              "url": "https://numpy.org/learn/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Pandas Getting Started",
+              "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Matplotlib Tutorials",
+              "url": "https://matplotlib.org/stable/tutorials/index.html",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ],
+      "project": "مینی‌پروژه: تحلیل یک دیتاست واقعی (مثلاً داده‌ی سنسور یا نمره‌ها) با Pandas و نمودار.",
+      "title": "ماژول ۳ — پایتون داده",
+      "phase": "فاز ۰ — پایتون برای AI"
+    },
+    {
+      "goal": "صدا زدن مدل‌ها و ساختن محصول AI با پایتون.",
+      "id": "m4",
+      "lessons": [
+        {
+          "exercise": "به یک API عمومی GET بزن و JSON رو چاپ کن.",
+          "id": "m4l1",
+          "minutes": 45,
+          "title": "HTTP و API با requests/httpx",
+          "why": "مدل‌ها پشت API هستن.",
+          "resources": [
+            {
+              "title": "HTTPX Docs",
+              "url": "https://www.python-httpx.org/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Python asyncio",
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "کلید رو از env بخون، نه از کد.",
+          "id": "m4l2",
+          "minutes": 35,
+          "title": "کلید API و متغیر محیطی امن",
+          "why": "کلید نباید توی کد و گیت باشه.",
+          "resources": [
+            {
+              "title": "HTTPX Docs",
+              "url": "https://www.python-httpx.org/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Python asyncio",
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "پاسخ JSON مدل رو پارس و اعتبارسنجی کن.",
+          "id": "m4l3",
+          "minutes": 45,
+          "title": "کار با JSON خروجی مدل",
+          "why": "خروجی ساخت‌یافته یعنی محصول قابل اعتماد.",
+          "resources": [
+            {
+              "title": "HTTPX Docs",
+              "url": "https://www.python-httpx.org/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Python asyncio",
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "سه درخواست هم‌زمان با asyncio بفرست.",
+          "id": "m4l4",
+          "minutes": 50,
+          "title": "async در حد صدا زدن API",
+          "why": "چند درخواست هم‌زمان بدون قفل شدن.",
+          "resources": [
+            {
+              "title": "HTTPX Docs",
+              "url": "https://www.python-httpx.org/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Python asyncio",
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "برای کلاینت API لاگ و retry ساده بذار.",
+          "id": "m4l5",
+          "minutes": 40,
+          "title": "logging و مدیریت خطای شبکه",
+          "why": "در محصول واقعی باید بفهمی چی خراب شد.",
+          "resources": [
+            {
+              "title": "HTTPX Docs",
+              "url": "https://www.python-httpx.org/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Python asyncio",
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "CLI با argparse برای یک کار AI بساز.",
+          "id": "m4l6",
+          "minutes": 45,
+          "title": "ساخت CLI کوچک",
+          "why": "ابزار AI خودت رو از ترمینال اجرا کن.",
+          "resources": [
+            {
+              "title": "HTTPX Docs",
+              "url": "https://www.python-httpx.org/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Python asyncio",
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "exercise": "یک اسکریپت چت ساده با API مدل بنویس.",
+          "id": "m4l7",
+          "minutes": 50,
+          "title": "اولین تماس با مدل زبانی",
+          "why": "جمع‌بندی همه‌چیز: پرامپت، API، JSON، خطا.",
+          "resources": [
+            {
+              "title": "HTTPX Docs",
+              "url": "https://www.python-httpx.org/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Python asyncio",
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ],
+      "project": "مینی‌پروژه: ابزار CLI که متن رو با API مدل خلاصه می‌کنه، با تست و لاگ.",
+      "title": "ماژول ۴ — پایتون AI",
+      "phase": "فاز ۰ — پایتون برای AI"
+    },
+    {
+      "id": "intro",
+      "phase": "فاز ۱ — نقشه و مدل ذهنی",
+      "title": "۱ — مقدمه: AI Engineer یعنی چه؟",
+      "goal": "نقش خودت را دقیق بشناس تا مسیر را با ML Engineer قاطی نکنی.",
+      "project": "مینی‌پروژه: یک صفحه بنویس AI Engineer چه می‌سازد و سه محصول AI که می‌خواهی بسازی را مشخص کن.",
+      "lessons": [
+        {
+          "id": "intro1",
+          "title": "AI Engineer، ML Engineer و Data Scientist",
+          "why": "مرز نقش‌ها مشخص می‌کند چه چیزی را عمیق و چه چیزی را کاربردی یاد بگیری.",
+          "minutes": 40,
+          "exercise": "جدول مقایسه سه نقش و مهارت‌های هرکدام را در نوت‌بوک بنویس.",
+          "resources": [
+            {
+              "title": "roadmap.sh AI Engineer",
+              "url": "https://roadmap.sh/ai-engineer",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Google ML Crash Course",
+              "url": "https://developers.google.com/machine-learning/crash-course",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "intro2",
+          "title": "چرخه ساخت محصول AI",
+          "why": "از ایده تا مدل، داده، ارزیابی و انتشار؛ نقشه کل مسیر همین چرخه است.",
+          "minutes": 45,
+          "exercise": "برای یک ایده محصول، ورودی، مدل، خروجی، هزینه و معیار موفقیت را بنویس.",
+          "resources": [
+            {
+              "title": "Hugging Face Learn",
+              "url": "https://huggingface.co/learn",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "fast.ai Course",
+              "url": "https://course.fast.ai/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llm-how",
+      "phase": "فاز ۲ — کار با LLMها",
+      "title": "۲ — LLM چطور کار می‌کند؟",
+      "goal": "مدل زبانی را مثل یک سیستم قابل‌کنترل بفهم، نه جعبه جادویی.",
+      "project": "مینی‌پروژه: متن فارسی و انگلیسی را توکنایز کن و اثر temperature را روی چند خروجی مقایسه کن.",
+      "lessons": [
+        {
+          "id": "llm1",
+          "title": "توکن، کانتکست و پنجره حافظه",
+          "why": "هزینه، سرعت و محدودیت مدل از توکن و context window می‌آید.",
+          "minutes": 50,
+          "exercise": "طول توکن چند جمله فارسی/انگلیسی را مقایسه کن.",
+          "resources": [
+            {
+              "title": "OpenAI Tokenizer",
+              "url": "https://platform.openai.com/tokenizer",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic Docs",
+              "url": "https://docs.anthropic.com/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "llm2",
+          "title": "Sampling: temperature, top-k, top-p",
+          "why": "خلاقیت و قطعیت خروجی را آگاهانه تنظیم می‌کنی.",
+          "minutes": 45,
+          "exercise": "یک پرامپت را با سه تنظیم sampling اجرا و تفاوت‌ها را ثبت کن.",
+          "resources": [
+            {
+              "title": "HF Generation Strategies",
+              "url": "https://huggingface.co/docs/transformers/generation_strategies",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Gemini API Docs",
+              "url": "https://ai.google.dev/gemini-api/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "llm3",
+          "title": "Transformer و Attention در حد فهم",
+          "why": "بدون ریاضی سنگین بفهم مدل چرا به بخش‌های مختلف متن توجه می‌کند.",
+          "minutes": 70,
+          "exercise": "با زبان خودت توضیح بده Attention چه مشکلی را حل می‌کند.",
+          "resources": [
+            {
+              "title": "3Blue1Brown Neural Networks",
+              "url": "https://www.3blue1brown.com/topics/neural-networks",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Karpathy: Let's build GPT",
+              "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "llm4",
+          "title": "محدودیت‌ها: توهم، دانش قدیمی و هزینه",
+          "why": "محصول قابل اعتماد از شناخت شکست‌های مدل شروع می‌شود.",
+          "minutes": 40,
+          "exercise": "پنج سؤال طراحی کن که مدل ممکن است در آن‌ها توهم بزند و روش کنترلشان را بنویس.",
+          "resources": [
+            {
+              "title": "Anthropic Docs",
+              "url": "https://docs.anthropic.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "phase": "فاز ۲ — کار با LLMها",
+      "title": "۳ — Prompt Engineering",
+      "goal": "پرامپت خوب یعنی مشخصات دقیق محصول، نه جمله جادویی.",
+      "project": "مینی‌پروژه: دستیار مطالعه با system prompt، مثال و خروجی JSON بساز.",
+      "lessons": [
+        {
+          "id": "prompt1",
+          "title": "آناتومی پرامپت و دستور روشن",
+          "why": "نقش، هدف، محدودیت و قالب خروجی کیفیت را تعیین می‌کند.",
+          "minutes": 45,
+          "exercise": "یک پرامپت ضعیف را به نسخه ساخت‌یافته تبدیل کن.",
+          "resources": [
+            {
+              "title": "Anthropic Prompt Engineering",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Prompt Engineering",
+              "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "prompt2",
+          "title": "Zero-shot و Few-shot",
+          "why": "مثال‌ها رفتار مدل را سریع‌تر از توضیح طولانی تنظیم می‌کنند.",
+          "minutes": 45,
+          "exercise": "طبقه‌بندی پیام‌ها را با صفر و سه مثال مقایسه کن.",
+          "resources": [
+            {
+              "title": "Gemini Prompting Strategies",
+              "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "DeepLearning.AI Short Courses",
+              "url": "https://www.deeplearning.ai/short-courses/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "prompt3",
+          "title": "Chain of Thought و ReAct",
+          "why": "برای مسئله چندمرحله‌ای، مدل را به برنامه و بررسی وادار می‌کنی.",
+          "minutes": 55,
+          "exercise": "یک مسئله را با و بدون گام‌بندی حل و مقایسه کن.",
+          "resources": [
+            {
+              "title": "Anthropic Prompt Engineering",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LangChain Docs",
+              "url": "https://python.langchain.com/docs/introduction/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "prompt4",
+          "title": "Function Calling و خروجی ساخت‌یافته",
+          "why": "مدل باید به ابزار و کد واقعی وصل شود، نه فقط متن تولید کند.",
+          "minutes": 60,
+          "exercise": "ابزار ماشین‌حساب را با schema تعریف و فراخوانی مدل را شبیه‌سازی کن.",
+          "resources": [
+            {
+              "title": "OpenAI Function Calling",
+              "url": "https://platform.openai.com/docs/guides/function-calling",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic Tool Use",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "prompt5",
+          "title": "Streaming، Caching و هزینه پرامپت",
+          "why": "تجربه کاربر و هزینه محصول به این جزئیات وابسته است.",
+          "minutes": 45,
+          "exercise": "هزینه و زمان پاسخ دو نسخه پرامپت را جدول کن.",
+          "resources": [
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic Prompt Caching",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "phase": "فاز ۲ — کار با LLMها",
+      "title": "۴ — Context Engineering",
+      "goal": "کیفیت پاسخ بیشتر از کیفیت اطلاعاتی است که به مدل می‌دهی.",
+      "project": "مینی‌پروژه: برای دستیار مطالعه، لایه کانتکست با حافظه کوتاه، اسناد و خلاصه‌سازی طراحی کن.",
+      "lessons": [
+        {
+          "id": "ctx1",
+          "title": "لایه کانتکست و انتخاب اطلاعات",
+          "why": "همه اطلاعات نباید وارد پرامپت شود؛ مرتبط‌ترین بخش باید برسد.",
+          "minutes": 50,
+          "exercise": "برای یک سؤال، اطلاعات لازم/اضافی/مضر را جدا کن.",
+          "resources": [
+            {
+              "title": "Anthropic Context Engineering",
+              "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LangChain Docs",
+              "url": "https://python.langchain.com/docs/introduction/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "ctx2",
+          "title": "حافظه کوتاه‌مدت و بلندمدت",
+          "why": "چت‌بات بدون حافظه طراحی‌شده یا فراموش‌کار است یا پرهزینه.",
+          "minutes": 55,
+          "exercise": "حافظه یک گفت‌وگو را در JSON طراحی کن.",
+          "resources": [
+            {
+              "title": "LangGraph Docs",
+              "url": "https://langchain-ai.github.io/langgraph/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LlamaIndex Docs",
+              "url": "https://docs.llamaindex.ai/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "ctx3",
+          "title": "Compaction و خلاصه‌سازی تاریخچه",
+          "why": "گفت‌وگوی طولانی باید بدون از دست دادن تصمیم‌های مهم فشرده شود.",
+          "minutes": 45,
+          "exercise": "یک چت طولانی را به خلاصه ساخت‌یافته تبدیل کن.",
+          "resources": [
+            {
+              "title": "Anthropic Docs",
+              "url": "https://docs.anthropic.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Cookbook",
+              "url": "https://cookbook.openai.com/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "ctx4",
+          "title": "حالت‌های شکست کانتکست",
+          "why": "اطلاعات متناقض، قدیمی یا بیش‌ازحد پاسخ را خراب می‌کند.",
+          "minutes": 45,
+          "exercise": "سه سناریوی شکست و راه پیشگیری بنویس.",
+          "resources": [
+            {
+              "title": "roadmap.sh AI Engineer",
+              "url": "https://roadmap.sh/ai-engineer",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic Engineering",
+              "url": "https://www.anthropic.com/engineering",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-types",
+      "phase": "فاز ۳ — مدل‌ها",
+      "title": "۵ — انواع مدل‌های AI",
+      "goal": "برای هر مسئله، خانواده مدل درست را انتخاب کن.",
+      "project": "مینی‌پروژه: برای پنج مسئله واقعی، نوع مدل مناسب و دلیل انتخاب را بنویس.",
+      "lessons": [
+        {
+          "id": "mt1",
+          "title": "مدل‌های زبانی، بینایی و چندوجهی",
+          "why": "مرز توانایی هر خانواده را بشناس.",
+          "minutes": 45,
+          "exercise": "جدول ورودی/خروجی/کاربرد مدل‌ها را بساز.",
+          "resources": [
+            {
+              "title": "Hugging Face Models",
+              "url": "https://huggingface.co/models",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Gemini API Docs",
+              "url": "https://ai.google.dev/gemini-api/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "mt2",
+          "title": "مدل‌های Embedding، طبقه‌بندی و تولید تصویر",
+          "why": "همه AI چت‌بات نیست؛ ابزار درست مسئله را ساده می‌کند.",
+          "minutes": 50,
+          "exercise": "برای جست‌وجو، طبقه‌بندی و تولید تصویر مدل مناسب پیشنهاد بده.",
+          "resources": [
+            {
+              "title": "Hugging Face Tasks",
+              "url": "https://huggingface.co/tasks",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Sentence Transformers",
+              "url": "https://www.sbert.net/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "mt3",
+          "title": "Fine-tuning، RAG یا Prompt؟",
+          "why": "گران‌ترین راه همیشه بهترین راه نیست.",
+          "minutes": 55,
+          "exercise": "برای سه سناریو بین پرامپت، RAG و فاین‌تیون انتخاب کن.",
+          "resources": [
+            {
+              "title": "Hugging Face Learn",
+              "url": "https://huggingface.co/learn",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Fine-tuning",
+              "url": "https://platform.openai.com/docs/guides/fine-tuning",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-model",
+      "phase": "فاز ۳ — مدل‌ها",
+      "title": "۶ — انتخاب مدل درست",
+      "goal": "مدل را با کیفیت، هزینه، سرعت، زبان و حریم خصوصی بسنج.",
+      "project": "مینی‌پروژه: سه مدل را روی ۱۰ سؤال فارسی با جدول امتیاز مقایسه کن.",
+      "lessons": [
+        {
+          "id": "cm1",
+          "title": "APIهای OpenAI، Claude و Gemini",
+          "why": "مقایسه عملی ارائه‌دهنده‌های اصلی و محدودیت‌هایشان.",
+          "minutes": 55,
+          "exercise": "یک پرامپت یکسان را روی سه API مقایسه کن.",
+          "resources": [
+            {
+              "title": "OpenAI API Docs",
+              "url": "https://platform.openai.com/docs",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic Docs",
+              "url": "https://docs.anthropic.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Gemini API Docs",
+              "url": "https://ai.google.dev/gemini-api/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "cm2",
+          "title": "مدل‌های باز: Llama، Qwen، DeepSeek، Gemma",
+          "why": "مدل باز یعنی کنترل، حریم خصوصی و اجرای محلی.",
+          "minutes": 55,
+          "exercise": "یک مدل باز کوچک را برای سخت‌افزارت انتخاب و دلیل بیاور.",
+          "resources": [
+            {
+              "title": "Hugging Face Models",
+              "url": "https://huggingface.co/models",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Ollama",
+              "url": "https://ollama.com/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "cm3",
+          "title": "Hugging Face، Ollama و OpenRouter",
+          "why": "ابزار پیدا کردن، اجرای محلی و سوییچ بین مدل‌ها.",
+          "minutes": 50,
+          "exercise": "با Ollama یک مدل کوچک محلی اجرا کن یا مراحلش را مستند کن.",
+          "resources": [
+            {
+              "title": "Hugging Face Docs",
+              "url": "https://huggingface.co/docs",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Ollama",
+              "url": "https://ollama.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenRouter Docs",
+              "url": "https://openrouter.ai/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "phase": "فاز ۴ — Embeddings و Vector DB",
+      "title": "۷ — Embeddings",
+      "goal": "متن را به بردار معنایی تبدیل کن تا جست‌وجوی معنایی ممکن شود.",
+      "project": "مینی‌پروژه: شباهت معنایی ۲۰ جمله فارسی را محاسبه و مرتب کن.",
+      "lessons": [
+        {
+          "id": "emb1",
+          "title": "بردار معنایی و شباهت کسینوسی",
+          "why": "قلب جست‌وجوی معنایی و RAG همین شباهت است.",
+          "minutes": 55,
+          "exercise": "شباهت کسینوسی را با NumPy از صفر حساب کن.",
+          "resources": [
+            {
+              "title": "Sentence Transformers",
+              "url": "https://www.sbert.net/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Embeddings",
+              "url": "https://platform.openai.com/docs/guides/embeddings",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "emb2",
+          "title": "مدل‌های Embedding و انتخاب زبان",
+          "why": "مدل انگلیسی برای فارسی همیشه کافی نیست.",
+          "minutes": 50,
+          "exercise": "دو مدل embedding را از نظر زبان و اندازه مقایسه کن.",
+          "resources": [
+            {
+              "title": "HF Sentence Transformers",
+              "url": "https://huggingface.co/sentence-transformers",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Cohere Embed Docs",
+              "url": "https://docs.cohere.com/docs/embeddings",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Jina Embeddings",
+              "url": "https://jina.ai/embeddings/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "emb3",
+          "title": "کاربردها: جست‌وجو، خوشه‌بندی، پیشنهاد",
+          "why": "Embedding فقط برای RAG نیست.",
+          "minutes": 45,
+          "exercise": "جمله‌ها را خوشه‌بندی و نام هر خوشه را حدس بزن.",
+          "resources": [
+            {
+              "title": "Sentence Transformers",
+              "url": "https://www.sbert.net/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Google ML Crash Course",
+              "url": "https://developers.google.com/machine-learning/crash-course",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vectordb",
+      "phase": "فاز ۴ — Embeddings و Vector DB",
+      "title": "۸ — Vector Database و جست‌وجوی شباهت",
+      "goal": "بردارها را ذخیره و سریع بازیابی کن.",
+      "project": "مینی‌پروژه: با Chroma یا FAISS جست‌وجوی معنایی روی یادداشت‌های خودت بساز.",
+      "lessons": [
+        {
+          "id": "vdb1",
+          "title": "ایندکس برداری و Approximate Nearest Neighbor",
+          "why": "جست‌وجوی سریع در میلیون‌ها بردار چطور ممکن می‌شود.",
+          "minutes": 50,
+          "exercise": "تفاوت جست‌وجوی دقیق و تقریبی را توضیح بده.",
+          "resources": [
+            {
+              "title": "FAISS Docs",
+              "url": "https://faiss.ai/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Qdrant Docs",
+              "url": "https://qdrant.tech/documentation/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "vdb2",
+          "title": "Chroma و FAISS برای شروع محلی",
+          "why": "برای پروژه شخصی، ساده و محلی شروع کن.",
+          "minutes": 60,
+          "exercise": "۱۰ سند را ایندکس و سه سؤال معنایی بپرس.",
+          "resources": [
+            {
+              "title": "Chroma Docs",
+              "url": "https://docs.trychroma.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "FAISS Docs",
+              "url": "https://faiss.ai/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "vdb3",
+          "title": "Pinecone، Weaviate، Qdrant و مقیاس",
+          "why": "وقتی محصول بزرگ شد، انتخاب دیتابیس مهم می‌شود.",
+          "minutes": 50,
+          "exercise": "سه گزینه را از نظر میزبانی، هزینه و فیلتر مقایسه کن.",
+          "resources": [
+            {
+              "title": "Pinecone Docs",
+              "url": "https://docs.pinecone.io/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Weaviate Docs",
+              "url": "https://weaviate.io/developers/weaviate",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Qdrant Docs",
+              "url": "https://qdrant.tech/documentation/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "phase": "فاز ۵ — RAG",
+      "title": "۹ — RAG: پاسخ با سندهای خودت",
+      "goal": "مدل را به دانش خصوصی و تازه وصل کن.",
+      "project": "مینی‌پروژه: چت‌بات پرسش‌وپاسخ روی جزوه/یادداشت‌های خودت با ارجاع به منبع.",
+      "lessons": [
+        {
+          "id": "rag1",
+          "title": "Chunking و آماده‌سازی سند",
+          "why": "کیفیت تکه‌بندی مستقیم کیفیت پاسخ است.",
+          "minutes": 55,
+          "exercise": "یک متن را با دو اندازه chunk تقسیم و مقایسه کن.",
+          "resources": [
+            {
+              "title": "LlamaIndex Docs",
+              "url": "https://docs.llamaindex.ai/en/stable/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LangChain RAG Tutorial",
+              "url": "https://python.langchain.com/docs/tutorials/rag/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "rag2",
+          "title": "Retrieval و رتبه‌بندی نتایج",
+          "why": "بازیابی درست نصف RAG است.",
+          "minutes": 55,
+          "exercise": "برای پنج سؤال، سندهای بازیابی‌شده را دستی ارزیابی کن.",
+          "resources": [
+            {
+              "title": "Haystack Docs",
+              "url": "https://docs.haystack.deepset.ai/docs/intro",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LangChain Docs",
+              "url": "https://python.langchain.com/docs/introduction/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "rag3",
+          "title": "Generation با ارجاع و «نمی‌دانم»",
+          "why": "پاسخ باید به سند وصل باشد و وقتی سند نیست، حدس نزند.",
+          "minutes": 50,
+          "exercise": "قالب پاسخ با منبع و پاسخ عدم اطلاع را طراحی کن.",
+          "resources": [
+            {
+              "title": "OpenAI Cookbook",
+              "url": "https://cookbook.openai.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LlamaIndex Docs",
+              "url": "https://docs.llamaindex.ai/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "rag4",
+          "title": "بهبود RAG: Hybrid Search و Reranking",
+          "why": "جست‌وجوی کلیدی + معنایی معمولاً بهتر از یکی به‌تنهایی است.",
+          "minutes": 60,
+          "exercise": "نتیجه جست‌وجوی معنایی و کلیدی را مقایسه کن.",
+          "resources": [
+            {
+              "title": "Qdrant Hybrid Queries",
+              "url": "https://qdrant.tech/documentation/concepts/hybrid-queries/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Cohere Rerank Docs",
+              "url": "https://docs.cohere.com/docs/reranking",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "phase": "فاز ۶ — Agents و MCP",
+      "title": "۱۰ — AI Agents",
+      "goal": "مدل را از پاسخ‌گو به انجام‌دهنده کار تبدیل کن.",
+      "project": "مینی‌پروژه: ایجنت مطالعه که برنامه می‌چیند، ابزار صدا می‌زند و نتیجه را گزارش می‌کند.",
+      "lessons": [
+        {
+          "id": "ag1",
+          "title": "حلقه ایجنت: فکر، ابزار، مشاهده",
+          "why": "هسته همه ایجنت‌ها همین حلقه کنترل‌شده است.",
+          "minutes": 55,
+          "exercise": "حلقه یک ایجنت ساده را شبیه‌سازی کن.",
+          "resources": [
+            {
+              "title": "Anthropic: Building Effective Agents",
+              "url": "https://www.anthropic.com/engineering/building-effective-agents",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LangGraph Docs",
+              "url": "https://langchain-ai.github.io/langgraph/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "ag2",
+          "title": "Tool Use و طراحی ابزار امن",
+          "why": "ابزار بد طراحی‌شده ایجنت را خطرناک می‌کند.",
+          "minutes": 60,
+          "exercise": "سه ابزار با ورودی/خروجی و محدودیت مشخص طراحی کن.",
+          "resources": [
+            {
+              "title": "OpenAI Function Calling",
+              "url": "https://platform.openai.com/docs/guides/function-calling",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic Tool Use",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "ag3",
+          "title": "برنامه‌ریزی، حافظه و توقف ایجنت",
+          "why": "ایجنت باید بداند کی تمام کند و کی از انسان بپرسد.",
+          "minutes": 55,
+          "exercise": "شرایط توقف و تأیید انسانی برای یک ایجنت بنویس.",
+          "resources": [
+            {
+              "title": "LangGraph Docs",
+              "url": "https://langchain-ai.github.io/langgraph/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Agents SDK",
+              "url": "https://openai.github.io/openai-agents-python/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "ag4",
+          "title": "Multi-Agent و SDKها",
+          "why": "چند ایجنت فقط وقتی ارزش دارد که نقش‌ها واقعاً جدا باشند.",
+          "minutes": 55,
+          "exercise": "یک کار را بین پژوهشگر، نویسنده و بازبین تقسیم کن.",
+          "resources": [
+            {
+              "title": "OpenAI Agents SDK",
+              "url": "https://openai.github.io/openai-agents-python/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "CrewAI Docs",
+              "url": "https://docs.crewai.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "AutoGen Docs",
+              "url": "https://microsoft.github.io/autogen/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "phase": "فاز ۶ — Agents و MCP",
+      "title": "۱۱ — MCP: اتصال استاندارد ابزارها",
+      "goal": "یک پروتکل مشترک برای وصل کردن مدل به ابزار و داده.",
+      "project": "مینی‌پروژه: MCP Server ساده برای یادداشت‌ها یا فایل‌های خودت بساز.",
+      "lessons": [
+        {
+          "id": "mcp1",
+          "title": "Host، Client و Server در MCP",
+          "why": "معماری پروتکل را قبل از کد بفهم.",
+          "minutes": 45,
+          "exercise": "نمودار ارتباط کاربر، مدل، کلاینت و سرور را بکش.",
+          "resources": [
+            {
+              "title": "Model Context Protocol",
+              "url": "https://modelcontextprotocol.io/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "MCP Specification",
+              "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "mcp2",
+          "title": "ساخت MCP Server",
+          "why": "ابزار خودت را استاندارد در اختیار مدل بگذار.",
+          "minutes": 70,
+          "exercise": "سروری با یک ابزار خواندن یادداشت بساز.",
+          "resources": [
+            {
+              "title": "MCP Python SDK",
+              "url": "https://github.com/modelcontextprotocol/python-sdk",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "MCP Server Quickstart",
+              "url": "https://modelcontextprotocol.io/quickstart/server",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "mcp3",
+          "title": "ساخت MCP Client و امنیت دسترسی",
+          "why": "دسترسی ابزار باید محدود و قابل‌مشاهده باشد.",
+          "minutes": 60,
+          "exercise": "مجوزهای یک کلاینت MCP را طراحی کن.",
+          "resources": [
+            {
+              "title": "MCP Client Quickstart",
+              "url": "https://modelcontextprotocol.io/quickstart/client",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic MCP Docs",
+              "url": "https://docs.anthropic.com/en/docs/mcp",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "phase": "فاز ۷ — ایمنی، ارزیابی و مشاهده‌پذیری",
+      "title": "۱۲ — ایمنی و اخلاق AI",
+      "goal": "محصول AI بدون ایمنی، ریسک آماده انتشار است.",
+      "project": "مینی‌پروژه: برای چت‌باتت تست Prompt Injection و سیاست پاسخ امن بنویس.",
+      "lessons": [
+        {
+          "id": "safe1",
+          "title": "Prompt Injection و Jailbreak",
+          "why": "ورودی کاربر و سند می‌تواند دستور مدل را بدزدد.",
+          "minutes": 55,
+          "exercise": "پنج حمله تزریق پرامپت طراحی و دفاعشان را بنویس.",
+          "resources": [
+            {
+              "title": "OWASP LLM Top 10",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Anthropic Docs",
+              "url": "https://docs.anthropic.com/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "safe2",
+          "title": "حریم خصوصی، داده حساس و مجوزها",
+          "why": "داده کاربر نباید بی‌اجازه وارد مدل یا لاگ شود.",
+          "minutes": 45,
+          "exercise": "چک‌لیست داده حساس برای یک محصول AI بنویس.",
+          "resources": [
+            {
+              "title": "OWASP LLM Top 10",
+              "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Safety Best Practices",
+              "url": "https://platform.openai.com/docs/guides/safety-best-practices",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "safe3",
+          "title": "سوگیری، Moderation و تست خصمانه",
+          "why": "خروجی مدل باید قبل از کاربر واقعی آزموده شود.",
+          "minutes": 55,
+          "exercise": "۲۰ ورودی مرزی برای تست محصولت بساز.",
+          "resources": [
+            {
+              "title": "OpenAI Moderation",
+              "url": "https://platform.openai.com/docs/guides/moderation",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Google Responsible AI",
+              "url": "https://ai.google/responsibility/responsible-ai-practices/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "phase": "فاز ۷ — ایمنی، ارزیابی و مشاهده‌پذیری",
+      "title": "۱۳ — Observability: دیدن داخل سیستم",
+      "goal": "اگر ندانی مدل چه دید و چه گفت، اشکال را پیدا نمی‌کنی.",
+      "project": "مینی‌پروژه: برای یک چت‌بات، لاگ پرامپت، هزینه، زمان و خطا طراحی کن.",
+      "lessons": [
+        {
+          "id": "obs1",
+          "title": "Tracing و لاگ درخواست‌های LLM",
+          "why": "هر پاسخ باید قابل بازپخش و بررسی باشد.",
+          "minutes": 50,
+          "exercise": "اسکیمای لاگ یک درخواست مدل را طراحی کن.",
+          "resources": [
+            {
+              "title": "LangSmith Docs",
+              "url": "https://docs.smith.langchain.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Langfuse Docs",
+              "url": "https://langfuse.com/docs",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "obs2",
+          "title": "هزینه، تأخیر و نرخ خطا",
+          "why": "کیفیت بدون هزینه و سرعت ناقص است.",
+          "minutes": 45,
+          "exercise": "داشبورد کاغذی هزینه/تأخیر/خطا طراحی کن.",
+          "resources": [
+            {
+              "title": "Langfuse Docs",
+              "url": "https://langfuse.com/docs",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenTelemetry Docs",
+              "url": "https://opentelemetry.io/docs/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eval",
+      "phase": "فاز ۷ — ایمنی، ارزیابی و مشاهده‌پذیری",
+      "title": "۱۴ — Evaluations",
+      "goal": "به‌جای حس خوب، با داده ثابت کیفیت را اندازه بگیر.",
+      "project": "مینی‌پروژه: مجموعه ۳۰ سؤال با پاسخ مورد انتظار و نمره‌دهی خودکار بساز.",
+      "lessons": [
+        {
+          "id": "eval1",
+          "title": "مجموعه ارزیابی و معیار موفقیت",
+          "why": "اول تعریف کن خوب یعنی چه.",
+          "minutes": 55,
+          "exercise": "۳۰ نمونه ارزیابی برای دستیار مطالعه بساز.",
+          "resources": [
+            {
+              "title": "OpenAI Evals Guide",
+              "url": "https://platform.openai.com/docs/guides/evals",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "DeepEval Docs",
+              "url": "https://deepeval.com/docs/getting-started",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "eval2",
+          "title": "ارزیابی قطعی، مدل‌داور و انسانی",
+          "why": "هر روش جای خودش را دارد.",
+          "minutes": 55,
+          "exercise": "یک پاسخ را با هر سه روش نمره بده و مقایسه کن.",
+          "resources": [
+            {
+              "title": "RAGAS Docs",
+              "url": "https://docs.ragas.io/en/stable/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "LangSmith Evaluation",
+              "url": "https://docs.smith.langchain.com/evaluation",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "eval3",
+          "title": "ارزیابی RAG و ایجنت",
+          "why": "بازیابی، پاسخ و مسیر ابزار جدا سنجیده می‌شوند.",
+          "minutes": 60,
+          "exercise": "برای RAG خودت faithfulness و relevance را تعریف کن.",
+          "resources": [
+            {
+              "title": "RAGAS Docs",
+              "url": "https://docs.ragas.io/en/stable/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "DeepEval Docs",
+              "url": "https://deepeval.com/docs/getting-started",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regression",
+      "phase": "فاز ۷ — ایمنی، ارزیابی و مشاهده‌پذیری",
+      "title": "۱۵ — Regression Testing برای AI",
+      "goal": "هر تغییر مدل/پرامپت نباید کیفیت قبلی را خراب کند.",
+      "project": "مینی‌پروژه: تست رگرسیون پرامپت را به CI پروژه‌ات وصل کن.",
+      "lessons": [
+        {
+          "id": "reg1",
+          "title": "تست ثابت برای پرامپت و مدل",
+          "why": "قبل از انتشار، مجموعه طلایی را اجرا کن.",
+          "minutes": 50,
+          "exercise": "۱۰ تست ثابت با آستانه قبولی بنویس.",
+          "resources": [
+            {
+              "title": "OpenAI Evals Guide",
+              "url": "https://platform.openai.com/docs/guides/evals",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "pytest Docs",
+              "url": "https://docs.pytest.org/en/stable/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "reg2",
+          "title": "مقایسه نسخه‌ها و انتشار امن",
+          "why": "تغییر را با داده ثابت بسنج، نه با یک مثال.",
+          "minutes": 45,
+          "exercise": "جدول مقایسه دو نسخه پرامپت بساز.",
+          "resources": [
+            {
+              "title": "LangSmith Docs",
+              "url": "https://docs.smith.langchain.com/",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "GitHub Actions Docs",
+              "url": "https://docs.github.com/en/actions",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "phase": "فاز ۸ — چندوجهی و ابزار توسعه",
+      "title": "۱۶ — Multimodal AI",
+      "goal": "صدا، تصویر و متن را در یک محصول کنار هم بیاور.",
+      "project": "مینی‌پروژه: دستیار صوتی مطالعه با STT، LLM و TTS بساز.",
+      "lessons": [
+        {
+          "id": "mm1",
+          "title": "Vision: فهم تصویر و سند",
+          "why": "مدل تصویری برای OCR، نمودار و اسکرین‌شات کاربرد دارد.",
+          "minutes": 55,
+          "exercise": "یک نمودار/جدول را به مدل بده و خروجی ساخت‌یافته بگیر.",
+          "resources": [
+            {
+              "title": "OpenAI Vision Guide",
+              "url": "https://platform.openai.com/docs/guides/images-vision",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "Gemini Vision Docs",
+              "url": "https://ai.google.dev/gemini-api/docs/vision",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "mm2",
+          "title": "تولید و ویرایش تصویر",
+          "why": "تصویر هم خروجی محصول است، نه فقط تزئین.",
+          "minutes": 50,
+          "exercise": "برای یک ایده، پرامپت تصویر و معیار ارزیابی بنویس.",
+          "resources": [
+            {
+              "title": "OpenAI Image Generation",
+              "url": "https://platform.openai.com/docs/guides/image-generation",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "HF Diffusers Docs",
+              "url": "https://huggingface.co/docs/diffusers/index",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "mm3",
+          "title": "Whisper، STT و TTS",
+          "why": "رابط صوتی فارسی/انگلیسی مسیر محصولت را باز می‌کند.",
+          "minutes": 60,
+          "exercise": "یک فایل صوتی کوتاه را رونویسی و خطاهایش را بررسی کن.",
+          "resources": [
+            {
+              "title": "OpenAI Whisper",
+              "url": "https://github.com/openai/whisper",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Text to Speech",
+              "url": "https://platform.openai.com/docs/guides/text-to-speech",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devtools",
+      "phase": "فاز ۸ — چندوجهی و ابزار توسعه",
+      "title": "۱۷ — ابزارهای توسعه با AI",
+      "goal": "با ایجنت کدنویسی سریع‌تر شو، ولی کنترل کیفیت دست تو بماند.",
+      "project": "مینی‌پروژه: یک فیچر کوچک را با ابزار AI بساز و با تست و بازبینی تحویل بده.",
+      "lessons": [
+        {
+          "id": "dev1",
+          "title": "Claude Code، Codex و ایجنت‌های کدنویسی",
+          "why": "کار را به ایجنت بسپار، تصمیم و بازبینی را نگه دار.",
+          "minutes": 50,
+          "exercise": "یک تسک کوچک را با مشخصات و تست به ایجنت بده.",
+          "resources": [
+            {
+              "title": "Claude Code Docs",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OpenAI Codex",
+              "url": "https://openai.com/codex/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        },
+        {
+          "id": "dev2",
+          "title": "بازبینی کد AI و امنیت وابستگی‌ها",
+          "why": "کد تولیدشده هم باید مثل کد انسان بررسی شود.",
+          "minutes": 45,
+          "exercise": "چک‌لیست بازبینی کد AI برای خودت بنویس.",
+          "resources": [
+            {
+              "title": "GitHub Docs",
+              "url": "https://docs.github.com/en",
+              "lang": "EN",
+              "free": true
+            },
+            {
+              "title": "OWASP Cheat Sheet Series",
+              "url": "https://cheatsheetseries.owasp.org/",
+              "lang": "EN",
+              "free": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pace": "از صفر و به ترتیب: اول پایتون، بعد بخش‌های roadmap.sh. روزی ۴۵ تا ۶۰ دقیقه؛ تا فینال‌ها سبک، روز بد = ۱۵ دقیقه، هرگز صفر. هر درس منبع رایگان و تمرین دارد؛ منبع را باز کن، بعد در نوت‌بوک تمرین کن.",
+  "title": "AI Engineering از صفر"
+}

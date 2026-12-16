@@ -12,5 +12,6 @@ contextBridge.exposeInMainWorld('api', {
   restartKernel: () => ipcRenderer.invoke('restart-kernel'),
   gitPush: (m) => ipcRenderer.invoke('git-push', m),
   checkUpdate: () => ipcRenderer.invoke('check-update'),
+  openExternal: (url) => ipcRenderer.invoke('open-external', url),
   onUpdateStatus: (cb) => ipcRenderer.on('update-status', (_e, s) => cb(s)),
 });

@@ -122,4 +122,7 @@ ipcMain.handle('check-update', async () => {
     return res && res.updateInfo ? `آخرین نسخه روی گیت‌هاب: ${res.updateInfo.version} — نسخه‌ی تو: ${app.getVersion()}` : 'آپدیتی پیدا نشد.';
   } catch (e) { return 'خطای بررسی آپدیت: ' + e.message; }
 });
-ipcMain.handle('open-external', (_e, url) => shell.openExternal(url));
+ipcMain.handle('open-external', (_e, url) => {
+  if (typeof url === 'string' && url.startsWith('https://')) return shell.openExternal(url);
+  return false;
+});
